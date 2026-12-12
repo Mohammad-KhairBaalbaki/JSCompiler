@@ -13,3 +13,12 @@ memberExpression
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     ;
 
+updateExpression
+    : (INCREMENT | DECREMENT) memberExpression
+    | memberExpression (INCREMENT | DECREMENT)
+    ;
+
+unaryExpression
+    : updateExpression
+    | (DELETE | VOID | TYPEOF | PLUS | MINUS | BIT_NOT | LOGICAL_NOT) unaryExpression
+    ;
