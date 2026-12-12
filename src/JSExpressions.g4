@@ -22,3 +22,18 @@ unaryExpression
     : updateExpression
     | (DELETE | VOID | TYPEOF | PLUS | MINUS | BIT_NOT | LOGICAL_NOT) unaryExpression
     ;
+
+exponentiationExpression
+    : unaryExpression
+    | updateExpression POW exponentiationExpression
+    ;
+
+multiplicativeExpression
+    : multiplicativeExpression (MUL | DIV | MOD) exponentiationExpression
+    | exponentiationExpression
+    ;
+
+additiveExpression
+    : additiveExpression (PLUS | MINUS) multiplicativeExpression
+    | multiplicativeExpression
+    ;
