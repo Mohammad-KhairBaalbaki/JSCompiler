@@ -77,19 +77,19 @@ bitwiseORExpression
     | bitwiseXORExpression
     ;
 
-// Logical AND
+// Logical AND (&&)
 logicalANDExpression
     : logicalANDExpression LOGICAL_AND bitwiseORExpression
     | bitwiseORExpression
     ;
 
-// logical OR
+// logical OR (||)
 logicalORExpression
     : logicalORExpression LOGICAL_OR logicalANDExpression
     | logicalANDExpression
     ;
 
-// Nullish coalescing
+// Nullish coalescing (??)
 nullishCoalescingExpression
     : nullishCoalescingExpression NULLISH logicalORExpression
     | logicalORExpression
