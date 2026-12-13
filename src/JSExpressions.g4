@@ -1,9 +1,5 @@
 parser grammar JSExpressions;
 
-expression
-    : additiveExpression
-    ;
-
 // Member Access And Indexing (user.profile[0].name.toUpperCase())
 memberExpression
     : primaryExpression
@@ -43,7 +39,7 @@ additiveExpression
 
 // Shift operators (>>, <<, >>>)
 shiftExpression
-    : shiftExpression (LIFT_SHIFT | RIGHT_SHIFT | UNSIGNED_RIGHT_SHIFT) additiveExpression
+    : shiftExpression (LEFT_SHIFT | RIGHT_SHIFT | URSHIFT) additiveExpression
     | additiveExpression
     ;
 
@@ -93,4 +89,47 @@ logicalORExpression
 nullishCoalescingExpression
     : nullishCoalescingExpression NULLISH logicalORExpression
     | logicalORExpression
+    ;
+
+
+leftHandSideExpression
+    : memberExpression
+    ;
+
+// Conditional Expression
+//(condition ? expressionIfTrue : expressionIfFalse)
+conditionalExpression
+    : nullishCoalescingExpression
+      (QUESTION assignmentExpression COLON assignmentExpression)?
+    ;
+
+// assignment
+assignmentExpression
+    : conditionalExpression
+    | leftHandSideExpression assignmentOperator assignmentExpression
+    ;
+
+//(=, +=,-=, *=, /=, %=, ..........)
+assignmentOperator
+    : ASSIGN
+    | PLUS_ASSIGN
+    | MINUS_ASSIGN
+    | MUL_ASSIGN
+    | DIV_ASSIGN
+    | MOD_ASSIGN
+    | AND_BIT_ASSIGN
+    | OR_BIT_ASSIGN
+    | XOR_ASSIGN
+    | LEFT_SHIFT_ASSIGN
+    | RIGHT_SHIFT_ASSIGN
+    | URSHIFT_ASSIGN
+    | POW_ASSIGN
+    | NULLISH_ASSIGN
+    | AND_ASSIGN
+    | OR_ASSIGN
+    ;
+
+//-------------------------------------
+expression
+    : assignmentExpression
     ;
