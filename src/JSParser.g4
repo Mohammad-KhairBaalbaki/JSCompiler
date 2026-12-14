@@ -16,5 +16,4 @@ program
 variableDeclaration
     : (LET | CONST | VAR) IDENTIFIER
       (ASSIGN expression)?
-      SEMICOLON
     ;

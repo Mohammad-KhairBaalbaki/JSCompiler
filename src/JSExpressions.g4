@@ -1,16 +1,28 @@
 parser grammar JSExpressions;
 
-// Member Access And Indexing (user.profile[0].name.toUpperCase())
+// Member access and indexing (user.profile[0].name)
 memberExpression
     : primary
     | memberExpression DOT propertyName
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     ;
 
+// Calls can be followed by more calls or by property access.
+callExpression
+    : memberExpression arguments (arguments | memberAccess)*
+    ;
+
+memberAccess
+    : DOT propertyName
+    | OPEN_BRACKET expression CLOSE_BRACKET
+    ;
+
 //Update operators (++x , x++)
 updateExpression
-    : (INCREMENT | DECREMENT) memberExpression
-    | memberExpression (INCREMENT | DECREMENT)
+    : (INCREMENT | DECREMENT) leftHandSideExpression
+    | leftHandSideExpression (INCREMENT | DECREMENT)
+    | memberExpression
+    | callExpression
     ;
 
 // Unary operators (!x, -x, +x, ~x, typeOf x, void x, delete x.name)
@@ -94,6 +106,7 @@ nullishCoalescingExpression
 
 leftHandSideExpression
     : memberExpression
+    | callExpression memberAccess
     ;
 
 // Conditional Expression
