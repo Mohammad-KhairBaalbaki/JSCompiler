@@ -25,7 +25,6 @@ void x;
 delete obj.name;
 delete arr[0];
 !!x;
--- -x;
 
 //Exponentiation
 x ** y;
