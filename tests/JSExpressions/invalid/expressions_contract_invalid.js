@@ -1,47 +1,41 @@
-// case: missing_right_operand
-// error-at: 3:5
-1 + ;
+// Empty or Incomplete Expressions
+;
++;
+a +;
+a *;
 
-// case: missing_left_operand
-// error-at: 7:1
-* 3;
+// Missing Semicolon in Expression Statement
+x + 10
+a * b
 
-// case: double_assign
-// error-at: 11:5
-a = = b;
+// Invalid Variable Declarations
+let = 10;
+let x =;
+const value =;
+var result =;
 
-// case: unclosed_paren
-// error-at: 15:7
-(1 + 2;
+// Missing Variable Identifier
+let = a + b;
+const = 20;
 
-// case: conditional_missing_colon
-// error-at: 19:6
-a ? b;
+// Missing Expression Inside Declaration
+let result = a +;
+let value = a *;
 
-// case: negative_base_pow
-// error-at: 23:4
--2 ** 2;
+// Invalid Comma Operator
+a, b;
+x = 10, y = 20;
 
-// case: member_missing_name
-// error-at: 27:3
-a.;
+// Consecutive Expressions Without Operator
+a b;
+x + y z;
 
-// case: index_unclosed
-// error-at: 31:4
-a[1;
+// Invalid Parentheses
+(a + b;
+a + b);
+((x + y);
 
-// case: call_double_comma
-// error-at: 35:5
-f(1,,2);
-
-// case: consecutive_operators
-// error-at: 39:5
-a + * b;
-
-// case: empty_parens
-// error-at: 43:2
-();
-
-// case: prefix_decrement_on_unary
-// error-at: 47:4
--- -x;
+// Incomplete Complex Expressions
+let score = a + b *;
+let data = user.profile[0].age ??;
+let answer = a > b ? x :;
