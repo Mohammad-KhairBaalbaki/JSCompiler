@@ -7,6 +7,7 @@ memberExpression
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     ;
 
+
 //Update operators (++x , x++)
 updateExpression
     : (INCREMENT | DECREMENT) memberExpression
@@ -17,6 +18,7 @@ updateExpression
 unaryExpression
     : updateExpression
     | (DELETE | VOID | TYPEOF | PLUS | MINUS | BIT_NOT | LOGICAL_NOT) unaryExpression
+    | awaitExpression
     ;
 
 // Exponentiation (x ** y)
@@ -107,6 +109,7 @@ conditionalExpression
 assignmentExpression
     : conditionalExpression
     | leftHandSideExpression assignmentOperator assignmentExpression
+    | yieldExpression
     ;
 
 //(=, +=,-=, *=, /=, %=, ..........)
@@ -129,7 +132,20 @@ assignmentOperator
     | OR_ASSIGN
     ;
 
-//-------------------------------------
+
+// Await expression
+awaitExpression
+    : AWAIT unaryExpression
+    ;
+
+// Yield expression
+yieldExpression
+    : YIELD assignmentExpression
+    | YIELD
+    ;
+
+
+//-------------------------------------------------------
 expression
     : assignmentExpression
     ;
