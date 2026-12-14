@@ -14,7 +14,14 @@ program
 
 // Variable declarations
 variableDeclaration
-    : (LET | CONST | VAR) IDENTIFIER
-      (ASSIGN expression)?
-      SEMICOLON
+    : (LET | VAR) variableDeclarator (COMMA variableDeclarator)*
+    | CONST constDeclarator (COMMA constDeclarator)*
+    ;
+
+variableDeclarator
+    : IDENTIFIER (ASSIGN expression)?
+    ;
+
+constDeclarator
+    : IDENTIFIER ASSIGN expression
     ;

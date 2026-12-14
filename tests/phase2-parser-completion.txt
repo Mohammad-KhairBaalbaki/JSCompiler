@@ -1,0 +1,613 @@
+Phase 2 parser completion and additional tests
+
+Completion estimate
+
+About 87% of the required Phase 2 checklist passes. This is a case-based
+estimate for the project’s Phase 2 subset of JavaScript. Each checklist
+case counts once.
+
+  Operator and parse-tree grouping           17 / 17
+  Required accept and reject cases          16 / 22
+  End-to-end cases through ParserMain          6 / 6
+  Required total                            39 / 45
+  Optional nullish coalescing                 1 / 2
+  Total if nullish coalescing is included   40 / 47 (about 85%)
+
+The existing automated suite passed 98 out of 98. The figures above come
+from separate checks against a parser regenerated from the current .g4
+files. I inspected the nested trees for the 17 grouping cases and ran
+ParserMain directly for empty input, comments only, hashbang with division,
+syntax error position, illegal character, and an unmatched closing parenthesis.
+The Phase 2 scope and expected results are in phase2-additional-cases.txt.
+
+1. Assignment and update targets
+
+Put each reject case in a separate file under tests/JSExpressions/invalid.
+
+Input                Expected        Current
+1 = 2;               REJECT-SYNTAX   Accepts
+f()++;               REJECT-SYNTAX   Accepts
+(a + b) = 1;         REJECT-SYNTAX   Accepts
+++42;                REJECT-SYNTAX   Accepts
+f().x++;             ACCEPT          Accepts
+(x) += 1;            ACCEPT          Accepts
+arr[0] += 1;         ACCEPT          Accepts
+
+Grammar change in src/JSExpressions.g4
+
+Keep memberExpression for general access and calls. Introduce an assignment
+target rule or a target check that accepts an identifier, a parenthesized
+valid target, or a chain whose final operation is property or index access.
+Use it for the left operand in assignmentExpression and the operand in both
+updateExpression alternatives with ++ or --. Keep the plain memberExpression
+alternative in updateExpression. The last operation matters. In f().x++ the
+target is property x. In f()++ the target is the result of the call itself.
+Keep the recursive assignment expression on the right so a = b = 3 groups
+as a = (b = 3).
+
+2. Context for await and yield
+
+Put each reject case in a separate file under tests/JSFunctions/invalid.
+
+Input                                                            Expected        Current
+function f(){ await work(); }                                    REJECT-SYNTAX   Accepts
+function f(){ yield 1; }                                         REJECT-SYNTAX   Accepts
+async function f(){ function g(){ await work(); } }                REJECT-SYNTAX   Accepts
+function* f(){ function g(){ yield 1; } }                         REJECT-SYNTAX   Accepts
+async function f(){ const g = function(){ await work(); }; }      REJECT-SYNTAX   Accepts
+function* f(){ const g = function(){ yield 1; }; }                 REJECT-SYNTAX   Accepts
+async function f(){ return await work(); }                        ACCEPT          Accepts
+function* f(){ yield 1; }                                         ACCEPT          Accepts
+const f = async function(){ return await work(); };               ACCEPT          Accepts
+const g = function*(){ yield 1; };                                ACCEPT          Accepts
+
+Grammar change in src/JSFunctions.g4 and src/JSExpressions.g4
+
+Give each function declaration and function expression a body context
+determined by that function’s kind. An ordinary body disables both operators,
+an async body enables await, and a generator body enables yield. Start a
+fresh context for every nested function, restore the enclosing context after
+the body, and keep the same context through ordinary blocks. Use that
+context to guard awaitExpression and yieldExpression. Parameterized rules
+or semantic predicates can enforce this. If the check lives in a separate
+validation pass, call it in both ParserMain and ParserTestRunner so the
+reported results agree. Phase 2 uses the script-level program rule.
+
+3. Optional nullish coalescing
+
+Input                   Expected        Current
+a ?? (b || c);          ACCEPT          Accepts
+a ?? b || c;            REJECT-SYNTAX   Accepts
+a && b ?? c;            REJECT-SYNTAX   Accepts
+(a && b) ?? c;          ACCEPT          Add as a positive fixture
+a ?? b ?? c;            ACCEPT          Add a tree check for (a ?? b) ?? c
+
+If the team keeps ??, replace its current rule in src/JSExpressions.g4 with
+separate logical and coalescing branches. A proposed ANTLR rule shape follows.
+
+    shortCircuitExpression
+        : logicalORExpression
+        | nullishCoalescingExpression
+        ;
+
+    nullishCoalescingExpression
+        : bitwiseORExpression NULLISH bitwiseORExpression
+        | nullishCoalescingExpression NULLISH bitwiseORExpression
+        ;
+
+Use shortCircuitExpression as the condition in conditionalExpression.
+Parenthesized expressions still allow a logical expression as an operand of
+??. Keep the existing Phase 2 expectation that f(1,) is rejected. Standard
+ECMAScript accepts a trailing comma in an ordinary call, so change that
+expectation only if the team expands the baseline.
+
+4. Permanent tree and end-to-end assertions
+
+The test runner folds expression and variableDeclaration nodes in its
+display. Use // full-tree: to check for a subtree in the original tree,
+and // shape: to verify operator grouping in a single expression statement.
+Keep all 17 tree cases from phase2-additional-cases.txt. These three extra
+cases cover operators already present in the grammar.
+
+    1 << 2 + 3;     1 << (2 + 3)
+    a | b ^ c & d;  a | (b ^ (c & d))
+    a & b == c;     a & (b == c)
+
+The following declaration cases already pass in the temporary checks.
+They are useful permanent fixtures if the team wants coverage for multiple
+const declarators and for declarations in for initializers.
+
+    const a = 1, b = 2;                    ACCEPT, two constDeclarator nodes
+    const a = 1, b;                        REJECT-SYNTAX at the second binding
+    for (let i = 0, j = 1; i < j; i++) {}  ACCEPT, two declarators in forInit
+
+The main test script runs all six ParserMain checks with -Part parser or
+-Part all. The checks include a hashbang and inline comment followed by
+division, and let x = @; reporting a lexical error at line 1, column 9 and
+stopping before parsing. The CLI fixtures are in tests/ParserMain.
+
+File-by-file implementation order
+
+1. src/JSExpressions.g4
+   Add a shared assignment-target check and apply it to the left side in
+   assignmentExpression and to both prefix and postfix update operators.
+   Classify the outermost memberExpression alternative. A property or index
+   access is assignable even when its receiver is a call. A call alone is
+   invalid. For a primary expression, accept identifiers and recursively
+   check the expression inside parentheses. Reject literals, function
+   expressions, and expressions with operators inside the parentheses.
+   Keep the existing precedence and right-hand recursion. Verify all seven
+   assignment and update inputs in section 1.
+
+2. src/JSParser.g4, src/JSFunctions.g4, and src/JSExpressions.g4
+   In JSParser.g4, store the current function-body permissions in parser
+   state. Start both permissions disabled at the program entry point.
+   In JSFunctions.g4, make functionDeclaration and functionExpression
+   select ordinary, async, or generator permissions when entering the body.
+   Use a shared body rule that saves the previous permissions, sets the
+   current permissions, calls block, and restores them in a finally action,
+   including during error recovery. Normal nested blocks keep the same
+   permissions. In JSExpressions.g4, add semantic predicates to
+   awaitExpression and yieldExpression based on those permissions. Verify
+   both declaration and expression cases in section 2, especially the
+   nested ordinary functions. The existing declaration rules in
+   JSParser.g4 already pass their Phase 2 checks.
+
+3. src/JSExpressions.g4, if the team includes the optional ?? cases
+   Add shortCircuitExpression and replace the old nullishCoalescingExpression
+   with the rules in section 3. Point conditionalExpression at
+   shortCircuitExpression. Verify both orders of unparenthesized mixing
+   with && or ||, the parenthesized positives, and chained ??.
+
+4. Expression, function, and declaration fixtures
+   Under tests/JSExpressions/invalid, add invalid_assignment_target.js,
+   call_postfix_update.js, parenthesized_non_target.js, and
+   literal_prefix_update.js for the four rejects in section 1. Under
+   tests/JSExpressions/valid, add a precedence_tree.js fixture with separate
+   // case: entries and // shape: checks for the 17 checklist inputs.
+   Put the extra legal target examples in valid fixtures where missing.
+   If ?? is included, add the section 3 inputs to the appropriate valid
+   and invalid folders. Under tests/JSFunctions/invalid, add one file per
+   reject in section 2. Add missing positive controls under
+   tests/JSFunctions/valid. Use tests/JSParser/valid and
+   tests/JSParser/invalid for the declaration cases listed in section 4.
+
+Completion criterion
+
+The required Phase 2 target is 45 of 45 checklist checks passing, with
+the existing and newly added regression tests also passing. If the team
+includes the two optional checklist cases for ??, the target is 47 of 47.
+These targets measure the local Phase 2 checklist.
+
+Copy-paste edits and fixture contents
+
+Line numbers refer to the current project before these edits. Match the
+shown old text if the lines shift. Apply the required blocks in order.
+Copy only the text inside each paste block. Leave the statement-specific
+runner and script in tests/JSStatements in place.
+
+The exact blocks below, including the optional ?? section, were tested
+in a temporary copy. The main script reported 162 passes and zero failures,
+including six ParserMain checks.
+
+Use the main script to verify assignment targets and function-body context.
+These copy-paste edits use Java actions in the grammar. The generated Java
+parser executes them, while IntelliJ's ANTLR Preview skips Java actions.
+
+Required grammar changes
+
+src/JSParser.g4 after line 8
+Paste immediately below the grammar import line and above the program rule.
+```antlr
+@members {
+    private boolean allowAwait;
+    private boolean allowYield;
+
+    private boolean isAssignmentTarget(org.antlr.v4.runtime.tree.ParseTree node) {
+        while (node.getChildCount() == 1) {
+            node = node.getChild(0);
+        }
+        if (node instanceof org.antlr.v4.runtime.tree.TerminalNode terminal) {
+            return terminal.getSymbol().getType() == IDENTIFIER;
+        }
+        if (node instanceof MemberExpressionContext member) {
+            return member.DOT() != null || member.OPEN_BRACKET() != null;
+        }
+        if (node instanceof PrimaryContext primary && primary.expression() != null) {
+            return isAssignmentTarget(primary.expression());
+        }
+        return false;
+    }
+
+    private void checkAssignmentTarget(
+            org.antlr.v4.runtime.tree.ParseTree target, Token operator) {
+        if (!isAssignmentTarget(target)) {
+            notifyErrorListeners(operator, "Invalid assignment or update target", null);
+        }
+    }
+}
+```
+
+src/JSFunctions.g4 lines 9-18
+Find this block.
+```antlr
+// Function declaration
+functionDeclaration
+    : (FUNCTION | ASYNC FUNCTION | FUNCTION MUL)
+      IDENTIFIER parameters block
+    ;
+// Function expression
+functionExpression
+    : (FUNCTION | ASYNC FUNCTION | FUNCTION MUL)
+      IDENTIFIER? parameters block
+    ;
+```
+Replace it with this block.
+```antlr
+functionDeclaration
+    : FUNCTION IDENTIFIER parameters functionBody[false, false]
+    | ASYNC FUNCTION IDENTIFIER parameters functionBody[true, false]
+    | FUNCTION MUL IDENTIFIER parameters functionBody[false, true]
+    ;
+
+functionExpression
+    : FUNCTION IDENTIFIER? parameters functionBody[false, false]
+    | ASYNC FUNCTION IDENTIFIER? parameters functionBody[true, false]
+    | FUNCTION MUL IDENTIFIER? parameters functionBody[false, true]
+    ;
+
+functionBody[boolean bodyAllowsAwait, boolean bodyAllowsYield]
+@init {
+    boolean savedAwait = allowAwait;
+    boolean savedYield = allowYield;
+    allowAwait = $bodyAllowsAwait;
+    allowYield = $bodyAllowsYield;
+}
+    : block
+    ;
+finally {
+    allowAwait = savedAwait;
+    allowYield = savedYield;
+}
+```
+
+src/JSExpressions.g4 lines 13-17
+Find this block.
+```antlr
+updateExpression
+    : memberExpression
+    | (INCREMENT | DECREMENT) memberExpression
+    | memberExpression (INCREMENT | DECREMENT)
+    ;
+```
+Replace it with this block.
+```antlr
+updateExpression
+    : memberExpression
+    | op=(INCREMENT | DECREMENT) target=memberExpression
+      {checkAssignmentTarget($target.ctx, $op);}
+    | target=memberExpression op=(INCREMENT | DECREMENT)
+      {checkAssignmentTarget($target.ctx, $op);}
+    ;
+```
+
+src/JSExpressions.g4 line 113
+Find this block.
+```antlr
+    | leftHandSideExpression assignmentOperator assignmentExpression
+```
+Replace it with this block.
+```antlr
+    | target=leftHandSideExpression op=assignmentOperator
+      {checkAssignmentTarget($target.ctx, $op.start);}
+      assignmentExpression
+```
+
+src/JSExpressions.g4 lines 139-141
+Find this block.
+```antlr
+awaitExpression
+    : AWAIT unaryExpression
+    ;
+```
+Replace it with this block.
+```antlr
+awaitExpression
+    : {allowAwait}? AWAIT unaryExpression
+    ;
+```
+
+src/JSExpressions.g4 lines 144-147
+Find this block.
+```antlr
+yieldExpression
+    : YIELD assignmentExpression
+    | YIELD
+    ;
+```
+Replace it with this block.
+```antlr
+yieldExpression
+    : {allowYield}? YIELD assignmentExpression?
+    ;
+```
+
+tests/JSParser/valid/multiple_declarators.js after the declaration (line 1)
+Append both directives below the existing contents.
+```javascript
+// full-tree: (variableDeclarator x =
+// full-tree: (variableDeclarator y =
+```
+
+Required new fixture files
+
+For each path below, paste its block starting on line 1.
+Each // case: in a negative fixture makes the runner check that input on its own.
+
+tests/JSExpressions/valid/phase2_precedence_tree.js
+```javascript
+// case: grouping_1
+// shape: ((((a . b) [ 0 ]) (( 1 ))) . c)
+a.b[0](1).c;
+
+// case: grouping_2
+// shape: ((( (a + b) )) * c)
+(a + b) * c;
+
+// case: grouping_3
+// shape: (((a . b) [ 0 ]) ++)
+a.b[0]++;
+
+// case: grouping_4
+// shape: (! (! (a . b)))
+!!a.b;
+
+// case: grouping_5
+// shape: ((typeof (obj . x)) == "number")
+typeof obj.x == "number";
+
+// case: grouping_6
+// shape: (2 ** (3 ** 2))
+2 ** 3 ** 2;
+
+// case: grouping_7
+// shape: ((8 / 4) / 2)
+8 / 4 / 2;
+
+// case: grouping_8
+// shape: (1 + (2 * 3))
+1 + 2 * 3;
+
+// case: grouping_9
+// shape: ((10 - 4) - 3)
+10 - 4 - 3;
+
+// case: grouping_10
+// shape: ((a < b) == (c > d))
+a < b == c > d;
+
+// case: grouping_11
+// shape: ((a !== b) && (c === d))
+a !== b && c === d;
+
+// case: grouping_12
+// shape: ((a && b) && c)
+a && b && c;
+
+// case: grouping_13
+// shape: (a || (b && c))
+a || b && c;
+
+// case: grouping_14
+// shape: (a ? 1 : (b ? 2 : 3))
+a ? 1 : b ? 2 : 3;
+
+// case: grouping_15
+// shape: (a ? b : (c = d))
+a ? b : c = d;
+
+// case: grouping_16
+// shape: (a = (b = 3))
+a = b = 3;
+
+// case: grouping_17
+// shape: (a += (b -= 1))
+a += b -= 1;
+```
+
+tests/JSExpressions/valid/phase2_expression_accept.js
+```javascript
+// case: example_1
+x = 2;
+
+// case: example_2
+obj.x++;
+
+// case: example_3
+arr[0] += 1;
+
+// case: example_4
+(-2) ** 2;
+
+// case: example_5
+2 ** -2;
+
+// case: example_6
+f().x++;
+
+// case: example_7
+(x) += 1;
+```
+
+tests/JSExpressions/invalid/phase2_expression_reject.js
+```javascript
+// case: example_1
+1 = 2;
+
+// case: example_2
+f()++;
+
+// case: example_3
+-2 ** 2;
+
+// case: example_4
+f(1,,2);
+
+// case: example_5
+f(1,);
+
+// case: example_6
+(a + b) = 1;
+
+// case: example_7
+++42;
+```
+
+tests/JSFunctions/valid/phase2_function_accept.js
+```javascript
+// case: example_1
+async function f(){ return await work(); }
+
+// case: example_2
+function* f(){ yield 1; }
+
+// case: example_3
+const f = function(x){ return x; };
+
+// case: example_4
+(function(x){ return x; })(1);
+
+// case: example_5
+function make(){ return function(x){ return x; }; }
+
+// case: example_6
+apply(function(x){ return x; }, 1);
+
+// case: example_7
+const f = async function(){ return await work(); };
+
+// case: example_8
+const g = function*(){ yield 1; };
+```
+
+tests/JSFunctions/invalid/phase2_function_reject.js
+```javascript
+// case: example_1
+function f(){ await work(); }
+
+// case: example_2
+function f(){ yield 1; }
+
+// case: example_3
+async function f(){ function g(){ await work(); } }
+
+// case: example_4
+function* f(){ function g(){ yield 1; } }
+
+// case: example_5
+async function f(){ const g = function(){ await work(); }; }
+
+// case: example_6
+function* f(){ const g = function(){ yield 1; }; }
+```
+
+tests/JSParser/valid/phase2_declaration_accept.js
+```javascript
+// case: example_1
+const a = 1, b = 2;
+
+// case: example_2
+for (let i = 0, j = 1; i < j; i++) {}
+```
+
+tests/JSParser/invalid/const_second_initializer_missing.js
+```javascript
+const a = 1, b;
+```
+
+Optional ?? grammar and fixtures
+
+Apply both rule edits and add both fixture files if ?? is part of the target.
+
+src/JSExpressions.g4 lines 93-96
+Find this block.
+```antlr
+nullishCoalescingExpression
+    : nullishCoalescingExpression NULLISH logicalORExpression
+    | logicalORExpression
+    ;
+```
+Replace it with this block.
+```antlr
+shortCircuitExpression
+    : logicalORExpression
+    | nullishCoalescingExpression
+    ;
+
+nullishCoalescingExpression
+    : bitwiseORExpression NULLISH bitwiseORExpression
+    | nullishCoalescingExpression NULLISH bitwiseORExpression
+    ;
+```
+
+src/JSExpressions.g4 line 106
+Find this block.
+```antlr
+    : nullishCoalescingExpression
+```
+Replace it with this block.
+```antlr
+    : shortCircuitExpression
+```
+
+tests/JSExpressions/valid/phase2_nullish_accept.js from line 1
+```javascript
+// case: parenthesized_or
+a ?? (b || c);
+
+// case: parenthesized_and
+(a && b) ?? c;
+
+// case: left_associative
+// shape: ((a ?? b) ?? c)
+a ?? b ?? c;
+```
+
+tests/JSExpressions/invalid/phase2_nullish_reject.js from line 1
+```javascript
+// case: mixed_or
+a ?? b || c;
+
+// case: mixed_and
+a && b ?? c;
+```
+
+Run from the JSCompiler project root.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\run_tests.ps1
+```
+
+
+We added ParserMain tests because Phase 2 asks us to verify what happens when someone runs the program on a real .js file.
+
+ParserTestRunner checks whether the grammar accepts or rejects an input and whether it builds the expected tree. The ParserMain tests check the program’s actual output. For example, let x = @; must report a lexical error at line 1, column 9, stop before parsing, and print no success message. The grammar tests alone don’t check that behavior.
+
+The six integration tests also cover empty files, comment-only files, a hashbang followed by a declaration with division, a syntax error after a comment, and an extra ) after a valid statement.
+
+
+ECMAScript expression rules and early errors for update and assignment
+targets, operator precedence, exponentiation, nullish coalescing, and calls
+  https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html
+
+ECMAScript ordinary, async, and generator function body contexts
+  https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html
+
+ECMAScript declaration lists and the initializer requirement for const
+  https://tc39.es/ecma262/multipage/ecmascript-language-statements-and-declarations.html#sec-let-and-const-declarations
+
+ECMAScript lexical grammar for comments and hashbangs
+  https://tc39.es/ecma262/multipage/ecmascript-language-lexical-grammar.html
+
+IntelliJ ANTLR plugin live preview and grammar actions
+  https://github.com/antlr/intellij-plugin-v4#live-parse-tree-preview
