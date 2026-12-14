@@ -1,4 +1,4 @@
-// Generated from C:/Users/layal/compiler/New_folder/JSCompiler/src/JSParser.g4 by ANTLR 4.13.2
+// Generated from C:/Users/ASUS/IdeaProjects/JSCompiler/JSCompiler/src/JSParser.g4 by ANTLR 4.13.2
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 
 /**
@@ -46,9 +46,21 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitBlock(JSParser.BlockContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link JSParser#parameters}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameters(JSParser.ParametersContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#functionExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFunctionExpression(JSParser.FunctionExpressionContext ctx);
 }
