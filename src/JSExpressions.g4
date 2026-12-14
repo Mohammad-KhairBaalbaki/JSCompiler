@@ -2,7 +2,7 @@ parser grammar JSExpressions;
 
 // Member Access And Indexing (user.profile[0].name.toUpperCase())
 memberExpression
-    : primaryExpression
+    : primary
     | memberExpression DOT propertyName
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     ;

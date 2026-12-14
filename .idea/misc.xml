@@ -16,8 +16,48 @@
         <PerGrammarGenerationSettings>
           <option name="fileName" value="$PROJECT_DIR$/src/JSParser.g4" />
           <option name="autoGen" value="true" />
-          <option name="outputDir" value="D:\intillij_programs\JSCompiler\src\gen" />
+          <option name="outputDir" value="C:\Users\layal\compiler\New_folder\JSCompiler\src" />
           <option name="libDir" value="D:\intillij_programs\JSCompiler\src" />
+          <option name="encoding" value="" />
+          <option name="pkg" value="" />
+          <option name="language" value="" />
+          <option name="generateVisitor" value="true" />
+        </PerGrammarGenerationSettings>
+        <PerGrammarGenerationSettings>
+          <option name="fileName" value="$PROJECT_DIR$/src/JSFunctions.g4" />
+          <option name="autoGen" value="true" />
+          <option name="outputDir" value="C:\Users\layal\compiler\New_folder\JSCompiler\src" />
+          <option name="libDir" value="" />
+          <option name="encoding" value="" />
+          <option name="pkg" value="" />
+          <option name="language" value="" />
+          <option name="generateVisitor" value="true" />
+        </PerGrammarGenerationSettings>
+        <PerGrammarGenerationSettings>
+          <option name="fileName" value="$PROJECT_DIR$/src/JSExpressions.g4" />
+          <option name="autoGen" value="true" />
+          <option name="outputDir" value="C:\Users\layal\compiler\New_folder\JSCompiler\src" />
+          <option name="libDir" value="" />
+          <option name="encoding" value="" />
+          <option name="pkg" value="" />
+          <option name="language" value="" />
+          <option name="generateVisitor" value="true" />
+        </PerGrammarGenerationSettings>
+        <PerGrammarGenerationSettings>
+          <option name="fileName" value="$PROJECT_DIR$/src/JSPrimary.g4" />
+          <option name="autoGen" value="true" />
+          <option name="outputDir" value="C:\Users\layal\compiler\New_folder\JSCompiler\src" />
+          <option name="libDir" value="" />
+          <option name="encoding" value="" />
+          <option name="pkg" value="" />
+          <option name="language" value="" />
+          <option name="generateVisitor" value="true" />
+        </PerGrammarGenerationSettings>
+        <PerGrammarGenerationSettings>
+          <option name="fileName" value="$PROJECT_DIR$/src/JSStatements.g4" />
+          <option name="autoGen" value="true" />
+          <option name="outputDir" value="C:\Users\layal\compiler\New_folder\JSCompiler\src" />
+          <option name="libDir" value="" />
           <option name="encoding" value="" />
           <option name="pkg" value="" />
           <option name="language" value="" />
