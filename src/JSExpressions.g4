@@ -5,6 +5,7 @@ memberExpression
     : primaryExpression
     | memberExpression DOT propertyName
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
+    | memberExpression OPEN_PAREN arguments CLOSE_PAREN
     ;
 
 
