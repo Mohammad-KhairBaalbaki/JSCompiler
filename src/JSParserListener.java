@@ -1,4 +1,4 @@
-// Generated from C:/Users/layal/compiler/New_folder/JSCompiler/src/JSParser.g4 by ANTLR 4.13.2
+// Generated from C:/Users/ASUS/IdeaProjects/JSCompiler/JSCompiler/src/JSParser.g4 by ANTLR 4.13.2
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
 /**
@@ -67,6 +67,16 @@ public interface JSParserListener extends ParseTreeListener {
 	 */
 	void exitBlock(JSParser.BlockContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link JSParser#parameters}.
+	 * @param ctx the parse tree
+	 */
+	void enterParameters(JSParser.ParametersContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#parameters}.
+	 * @param ctx the parse tree
+	 */
+	void exitParameters(JSParser.ParametersContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 */
@@ -76,4 +86,14 @@ public interface JSParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#functionExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunctionExpression(JSParser.FunctionExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#functionExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunctionExpression(JSParser.FunctionExpressionContext ctx);
 }
