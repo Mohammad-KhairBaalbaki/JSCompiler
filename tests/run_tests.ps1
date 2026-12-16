@@ -87,28 +87,39 @@ $summary = foreach ($suite in $selectedSuites) {
 
 if ($Part -in 'all', 'parser') {
     $cliCases = [ordered]@{
-        'empty.js' = @('Lexical Errors: 0', 'Syntax Errors: 0', '(program <EOF>)')
-        'comment_only.js' = @('Lexical Errors: 0', 'Syntax Errors: 0', '(program <EOF>)')
-        'hashbang_division.js' = @('Lexical Errors: 0', 'Syntax Errors: 0', ' / (exponentiationExpression')
-        'syntax_error_position.js' = @('Syntax Errors: 1', 'Parser error at 2:5')
-        'illegal_character.js' = @('Lexical Errors: 1', 'Lexical error at 1:9', 'Parsing stopped because of lexical errors.')
-        'trailing_token.js' = @('Syntax Errors: 1', 'Parser error at 2:1', 'Parsing failed!')
+        'hashbang_division' = @('Lexical Errors: 0', 'Syntax Errors: 0', ' / (exponentiationExpression')
+        'syntax_error_position' = @('Syntax Errors: 1', 'Parser error at 2:5')
+        'illegal_character' = @('Lexical Errors: 1', 'Lexical error at 1:9', 'Parsing stopped because of lexical errors.')
+        'trailing_token' = @('Syntax Errors: 1', 'Parser error at 2:1', 'Parsing failed!')
+    }
+
+    # Strip case headers so the hashbang and diagnostic positions stay relative to each input.
+    $source = Get-Content -LiteralPath (Join-Path $tests 'ParserMain\cases.js') -Raw -Encoding UTF8
+    $parts = $source -split '(?m)^// case: (\w+)\r?\n'
+    $inputs = @{}
+    for ($i = 1; $i -lt $parts.Count; $i += 2) {
+        $name = $parts[$i]
+        if (-not $cliCases.Contains($name)) { throw "Missing ParserMain expectations for $name" }
+        $inputs.Add($name, ($parts[$i + 1] -replace '\r?\n\z', ''))
     }
 
     $cliPassed = 0
     $cliFailed = 0
     Write-Host "`nRunning ParserMain tests"
+    $fixture = Join-Path $work 'parser-main-input.js'
     foreach ($name in $cliCases.Keys) {
-        $fixture = Join-Path $tests "ParserMain\$name"
+        if (-not $inputs.ContainsKey($name)) { throw "Missing ParserMain case $name" }
+        $label = "cases.js :: $name"
+        [System.IO.File]::WriteAllText($fixture, $inputs[$name])
         $output = (& java -cp $testClasspath ParserMain $fixture) -join "`n"
         $missing = @($cliCases[$name] | Where-Object { -not $output.Contains($_) })
-        $printedSuccessForInvalidInput = $name -in 'syntax_error_position.js', 'illegal_character.js', 'trailing_token.js' -and
+        $printedSuccessForInvalidInput = $name -in 'syntax_error_position', 'illegal_character', 'trailing_token' -and
             $output.Contains('Parsing completed successfully!')
         if ($LASTEXITCODE -eq 0 -and $missing.Count -eq 0 -and -not $printedSuccessForInvalidInput) {
-            Write-Host "PASS  $name"
+            Write-Host "PASS  $label"
             $cliPassed++
         } else {
-            Write-Host "FAIL  $name"
+            Write-Host "FAIL  $label"
             Write-Host $output
             $cliFailed++
             $exitCode = 1

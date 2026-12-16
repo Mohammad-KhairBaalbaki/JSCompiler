@@ -1,2 +1,0 @@
-// comment
-// tree: (program <EOF>)

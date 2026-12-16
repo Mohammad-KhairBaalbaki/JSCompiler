@@ -332,8 +332,8 @@ yieldExpression
     ;
 ```
 
-tests/JSParser/valid/multiple_declarators.js after the declaration (line 1)
-Append both directives below the existing contents.
+tests/JSParser/valid/valid.js in the multiple_declarators case
+Add both directives immediately after the declaration.
 ```javascript
 // full-tree: (variableDeclarator x =
 // full-tree: (variableDeclarator y =
