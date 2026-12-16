@@ -1,4 +1,4 @@
-// Generated from C:/Users/ASUS/IdeaProjects/JSCompiler/JSCompiler/src/JSParser.g4 by ANTLR 4.13.2
+// Generated from src/JSParser.g4 by ANTLR 4.13.2
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 
 /**
@@ -22,11 +22,185 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitVariableDeclaration(JSParser.VariableDeclarationContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#primaryExpression}.
+	 * Visit a parse tree produced by {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitPrimaryExpression(JSParser.PrimaryExpressionContext ctx);
+	T visitVariableDeclarator(JSParser.VariableDeclaratorContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#constDeclarator}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstDeclarator(JSParser.ConstDeclaratorContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#primary}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimary(JSParser.PrimaryContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#literal}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLiteral(JSParser.LiteralContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#propertyName}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPropertyName(JSParser.PropertyNameContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#arguments}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArguments(JSParser.ArgumentsContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#memberExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitMemberExpression(JSParser.MemberExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#updateExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUpdateExpression(JSParser.UpdateExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#unaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUnaryExpression(JSParser.UnaryExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#exponentiationExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExponentiationExpression(JSParser.ExponentiationExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitMultiplicativeExpression(JSParser.MultiplicativeExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#additiveExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAdditiveExpression(JSParser.AdditiveExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#shiftExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitShiftExpression(JSParser.ShiftExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#relationalExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRelationalExpression(JSParser.RelationalExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#equalityExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitEqualityExpression(JSParser.EqualityExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#bitwiseANDExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBitwiseANDExpression(JSParser.BitwiseANDExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#bitwiseXORExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBitwiseXORExpression(JSParser.BitwiseXORExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#bitwiseORExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBitwiseORExpression(JSParser.BitwiseORExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#logicalANDExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalANDExpression(JSParser.LogicalANDExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#logicalORExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalORExpression(JSParser.LogicalORExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#coalesceExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCoalesceExpression(JSParser.CoalesceExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#shortCircuitExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitShortCircuitExpression(JSParser.ShortCircuitExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#leftHandSideExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLeftHandSideExpression(JSParser.LeftHandSideExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#assignmentTarget}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAssignmentTarget(JSParser.AssignmentTargetContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#updateTarget}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUpdateTarget(JSParser.UpdateTargetContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#conditionalExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConditionalExpression(JSParser.ConditionalExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#assignmentExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAssignmentExpression(JSParser.AssignmentExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#assignmentOperator}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAssignmentOperator(JSParser.AssignmentOperatorContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#awaitExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAwaitExpression(JSParser.AwaitExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#yieldExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitYieldExpression(JSParser.YieldExpressionContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#expression}.
 	 * @param ctx the parse tree
@@ -46,11 +220,89 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitBlock(JSParser.BlockContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link JSParser#statementEnd}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitStatementEnd(JSParser.StatementEndContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#emptyStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitEmptyStatement(JSParser.EmptyStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#expressionStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExpressionStatement(JSParser.ExpressionStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#ifStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIfStatement(JSParser.IfStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#forStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForStatement(JSParser.ForStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForInit(JSParser.ForInitContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#whileStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitWhileStatement(JSParser.WhileStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#doWhileStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDoWhileStatement(JSParser.DoWhileStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#returnStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitReturnStatement(JSParser.ReturnStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#breakStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBreakStatement(JSParser.BreakStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#continueStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitContinueStatement(JSParser.ContinueStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link JSParser#parameters}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitParameters(JSParser.ParametersContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#parameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameter(JSParser.ParameterContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#restParameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRestParameter(JSParser.RestParameterContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
@@ -63,4 +315,10 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitFunctionExpression(JSParser.FunctionExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#arrowFunction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArrowFunction(JSParser.ArrowFunctionContext ctx);
 }
