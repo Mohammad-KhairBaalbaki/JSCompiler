@@ -17,6 +17,7 @@ public class ParserTestRunner {
         String name;
         String source;
         boolean expectAccept;
+        int firstCodeLine = 1;
         final List<String[]> checks = new ArrayList<>();
     }
 
@@ -117,12 +118,17 @@ public class ParserTestRunner {
         tc.file = file;
         tc.name = name;
         tc.expectAccept = accept;
+        boolean foundCode = false;
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < lines.size(); i++) {
             if (i >= from && i < to) {
                 String line = lines.get(i);
                 sb.append(line);
                 String s = line.strip();
+                if (!foundCode && !s.isEmpty() && !s.startsWith("//")) {
+                    tc.firstCodeLine = i + 1;
+                    foundCode = true;
+                }
                 for (String key : new String[] {"tree", "not-tree", "error-at", "full-tree", "shape"}) {
                     String prefix = "// " + key + ":";
                     if (s.startsWith(prefix)) {
@@ -219,9 +225,13 @@ public class ParserTestRunner {
             } else if (kind.equals("not-tree") && r.tree.contains(value)) {
                 problems.add("tree must not contain: " + value);
             } else if (kind.equals("error-at")) {
-                String got = r.positions.isEmpty() ? "none" : r.positions.get(0);
+                String got = "none";
+                if (!r.positions.isEmpty()) {
+                    String[] p = r.positions.get(0).split(":");
+                    got = (Integer.parseInt(p[0]) - tc.firstCodeLine + 1) + ":" + p[1];
+                }
                 if (!got.equals(value)) {
-                    problems.add("first error expected at " + value + ", got " + got);
+                    problems.add("first error expected at " + value + " (line counted from the case's first code line), got " + got);
                 }
             }
         }
