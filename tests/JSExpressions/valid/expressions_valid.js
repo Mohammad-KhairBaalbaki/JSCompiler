@@ -6,6 +6,11 @@ arr[0];
 arr[index];
 user.profile[0].name;
 matrix[0][1];
+getUser().profile.name;
+user.getProfile().name;
+api.users[0].getName();
+a.b[0](1).c;
+getFactory()().value;
 
 // Update Operators
 ++x;
@@ -121,3 +126,34 @@ let result2 = x = y = 10;
 let finalValue = a > b ? x = 10 : y = 20;
 let score = a + b * c >= 100 && x !== 0;
 let data = user.profile[0].age ?? 18;
+
+// Member access after function call
+getValue().name = 10;
+
+// Parenthesized unary expression with exponentiation
+result = (-x) ** 2;// Member access after function call
+getValue().name = 10;
+
+// Parenthesized unary expression with exponentiation
+result = (-x) ** 2;
+
+//await and yield
+await x;
+await x + 1;
+await foo();
+await x * y;
+yield;
+yield x;
+yield x + 1;
+yield x = 10;
+
+//advance
+a + b * c ** d;
+a << b + c;
+a < b == c;
+a & b | c ^ d;
+a || b && c;
+getValue().name = 10;
+getValue()[0] = 20;
+obj.method().value++;
+++obj.method().value;

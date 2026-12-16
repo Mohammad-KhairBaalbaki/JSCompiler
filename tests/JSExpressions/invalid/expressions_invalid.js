@@ -37,7 +37,7 @@ a *;
 a %;
 a + * b;
 a - / b;
-a * + b;
+a * + ;
 
 // Shift Operators
 a <<;
@@ -122,3 +122,26 @@ a ? b : c : d;
 a = ;
 a ** ** b;
 x + y += 10;
+
+10 = 20;
+true = false;
+++10;
+10++;
+
+a ?? b && c;
+a || b ?? c;
+
+getValue() = 10;
+
+result = -x ** 2;
+
+//await and invalid
+await;
+yield +;
+yield x +;
+
+//advance
+getValue()++;
+++getValue();
+(a + b)++;
+++(a + b);

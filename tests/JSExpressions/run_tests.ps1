@@ -6,10 +6,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$repo    = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$tests   = $PSScriptRoot
-$src     = Join-Path $repo 'src'
-$runtime = Join-Path $repo 'lib\antlr4-runtime-4.13.2.jar'
+$repo      = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$tests = Join-Path $repo 'tests\JSExpressions'
+$runnerDir = $PSScriptRoot
+$src       = Join-Path $repo 'src'
+$runtime   = Join-Path $repo 'lib\antlr4-runtime-4.13.2.jar'
 
 if ($env:ANTLR4_TOOL_JAR -and (Test-Path -LiteralPath $env:ANTLR4_TOOL_JAR)) {
     $toolCp = $env:ANTLR4_TOOL_JAR
@@ -70,7 +71,7 @@ try {
 }
 
 $sources = @(Get-ChildItem -LiteralPath $gen -Filter '*.java' -File | ForEach-Object { $_.FullName })
-$sources += (Join-Path $tests 'ExpressionTestRunner.java')
+$sources += (Join-Path $runnerDir 'ExpressionTestRunner.java')
 & javac -encoding UTF-8 -nowarn -cp $runtime -d $classes $sources
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 

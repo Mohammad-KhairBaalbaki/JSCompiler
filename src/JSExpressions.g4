@@ -3,6 +3,7 @@ parser grammar JSExpressions;
 // Member Access And Indexing (user.profile[0].name.toUpperCase())
 memberExpression
     : primary
+    | NEW memberExpression arguments?
     | memberExpression DOT propertyName
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     | memberExpression arguments
@@ -12,8 +13,8 @@ memberExpression
 //Update operators (++x , x++)
 updateExpression
     : memberExpression
-    | (INCREMENT | DECREMENT) memberExpression
-    | memberExpression (INCREMENT | DECREMENT)
+    | (INCREMENT | DECREMENT) updateTarget
+    | updateTarget (INCREMENT | DECREMENT)
     ;
 
 // Unary operators (!x, -x, +x, ~x, typeOf x, void x, delete x.name)
@@ -89,28 +90,52 @@ logicalORExpression
     | logicalANDExpression
     ;
 
-// Nullish coalescing (??)
-nullishCoalescingExpression
-    : nullishCoalescingExpression NULLISH logicalORExpression
-    | logicalORExpression
+// Nullish Coalescing (??)
+coalesceExpression
+    : coalesceExpression NULLISH bitwiseORExpression
+    | bitwiseORExpression
+    ;
+
+// Short Circuit Expressions
+shortCircuitExpression
+    : logicalORExpression
+    | coalesceExpression
     ;
 
 
+// General left-hand-side expression
 leftHandSideExpression
     : memberExpression
+    ;
+
+// Valid assignment targets
+assignmentTarget
+    : IDENTIFIER
+    | IDENTIFIER
+      (arguments
+      | DOT propertyName
+      | OPEN_BRACKET expression CLOSE_BRACKET)*
+      (DOT propertyName
+      | OPEN_BRACKET expression CLOSE_BRACKET)
+    ;
+
+// Valid update targets (++x, x++, obj.value++, arr[0]--)
+updateTarget
+    : assignmentTarget
     ;
 
 // Conditional Expression
 //(condition ? expressionIfTrue : expressionIfFalse)
 conditionalExpression
-    : nullishCoalescingExpression
+    : shortCircuitExpression
       (QUESTION assignmentExpression COLON assignmentExpression)?
     ;
 
 // assignment
 assignmentExpression
     : conditionalExpression
-    | leftHandSideExpression assignmentOperator assignmentExpression
+    | assignmentTarget assignmentOperator assignmentExpression
+    | arrowFunction
     | yieldExpression
     ;
 

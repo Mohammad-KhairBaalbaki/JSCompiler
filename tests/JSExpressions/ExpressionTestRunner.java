@@ -74,56 +74,165 @@ public class ExpressionTestRunner {
         System.exit(failed == 0 ? 0 : 1);
     }
 
-    // Each case is parsed alone: the other cases' lines are blanked so line numbers stay the same.
+
+    // Each top-level semicolon ends one independent test case.
     static List<TestCase> splitCases(Path testsDir, Path file) throws Exception {
         String label = testsDir.relativize(file).toString().replace('\\', '/');
         boolean accept = !file.getParent().getFileName().toString().equals("invalid");
-        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
 
-        List<Integer> marks = new ArrayList<>();
-        for (int i = 0; i < lines.size(); i++) {
-            if (lines.get(i).strip().startsWith(CASE_MARK)) {
-                marks.add(i);
+        String source = Files.readString(file, StandardCharsets.UTF_8);
+
+        // Use the lexer to find semicolon tokens safely.
+        // Semicolons inside strings and comments are not treated as separators.
+        JSLexer lexer = new JSLexer(CharStreams.fromString(source, label));
+        CommonTokenStream stream = new CommonTokenStream(lexer);
+        stream.fill();
+
+        List<TestCase> cases = new ArrayList<>();
+        List<Token> tokens = stream.getTokens();
+
+        int start = 0;
+        int caseNumber = 1;
+        int braceDepth = 0;
+
+        for (Token token : tokens) {
+            if (token.getType() == Token.EOF) {
+                break;
+            }
+
+            String value = token.getText();
+
+            if ("{".equals(value)) {
+                braceDepth++;
+            } else if ("}".equals(value)) {
+                braceDepth = Math.max(0, braceDepth - 1);
+            }
+
+            // Split at semicolons outside curly-brace blocks.
+            if (";".equals(value) && braceDepth == 0) {
+                int end = token.getStopIndex() + 1;
+
+                if (hasCode(source, start, end, tokens)) {
+                    cases.add(newCase(
+                            label,
+                            "case " + caseNumber++ + " (line " +
+                                    lineNumber(source, start) + ")",
+                            source,
+                            start,
+                            end,
+                            accept
+                    ));
+                }
+
+                start = end;
             }
         }
 
-        List<TestCase> cases = new ArrayList<>();
-        if (marks.isEmpty()) {
-            cases.add(newCase(label, label, lines, 0, lines.size(), accept));
-            return cases;
+        // Include remaining code if the last statement has no semicolon.
+        if (hasCode(source, start, source.length(), tokens)) {
+            cases.add(newCase(
+                    label,
+                    "case " + caseNumber + " (line " +
+                            lineNumber(source, start) + ")",
+                    source,
+                    start,
+                    source.length(),
+                    accept
+            ));
         }
-        for (int m = 0; m < marks.size(); m++) {
-            int from = marks.get(m);
-            int to = m + 1 < marks.size() ? marks.get(m + 1) : lines.size();
-            String name = lines.get(from).strip().substring(CASE_MARK.length()).strip();
-            cases.add(newCase(label, name, lines, from, to, accept));
-        }
+
         return cases;
     }
 
-    static TestCase newCase(String file, String name, List<String> lines, int from, int to, boolean accept) {
+    // Check whether a range contains actual code, not just whitespace/comments.
+    static boolean hasCode(
+            String source, int start, int end, List<Token> tokens
+    ) {
+        for (Token token : tokens) {
+            if (token.getType() == Token.EOF) {
+                continue;
+            }
+
+            int tokenStart = token.getStartIndex();
+            int tokenEnd = token.getStopIndex();
+
+            if (tokenStart < start || tokenStart >= end) {
+                continue;
+            }
+
+            int type = token.getType();
+
+            if (type != JSLexer.SINGLE_LINE_COMMENT
+                    && type != JSLexer.MULTI_LINE_COMMENT
+                    && type != JSLexer.HASHBANG) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Calculate the original source line number.
+    static int lineNumber(String source, int offset) {
+        int line = 1;
+
+        for (int i = 0; i < Math.min(offset, source.length()); i++) {
+            if (source.charAt(i) == '\n') {
+                line++;
+            }
+        }
+
+        return line;
+    }
+
+    // Keep the selected case and blank out everything else.
+// Newlines are preserved so error line numbers remain accurate.
+    static TestCase newCase(
+            String file,
+            String name,
+            String source,
+            int from,
+            int to,
+            boolean accept
+    ) {
         TestCase tc = new TestCase();
         tc.file = file;
         tc.name = name;
         tc.expectAccept = accept;
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < lines.size(); i++) {
+
+        StringBuilder sb = new StringBuilder(source.length());
+
+        for (int i = 0; i < source.length(); i++) {
+            char c = source.charAt(i);
+
             if (i >= from && i < to) {
-                String line = lines.get(i);
-                sb.append(line);
-                String s = line.strip();
-                for (String key : new String[] {"shape", "error-at"}) {
-                    String prefix = "// " + key + ":";
-                    if (s.startsWith(prefix)) {
-                        tc.checks.add(new String[] {key, s.substring(prefix.length()).strip()});
-                    }
+                sb.append(c);
+            } else {
+                sb.append(c == '\n' || c == '\r' ? c : ' ');
+            }
+        }
+
+        tc.source = sb.toString();
+
+        // Preserve optional shape and error-at checks.
+        for (String line : tc.source.split("\\R")) {
+            String s = line.strip();
+
+            for (String key : new String[] {"shape", "error-at"}) {
+                String prefix = "// " + key + ":";
+
+                if (s.startsWith(prefix)) {
+                    tc.checks.add(new String[] {
+                            key,
+                            s.substring(prefix.length()).strip()
+                    });
                 }
             }
-            sb.append('\n');
         }
-        tc.source = sb.toString();
+
         return tc;
     }
+
 
     // Same token handling as ParserMain: drop comments and hashbang, stop on lexical errors.
     static Result parse(TestCase tc, String parserClass, String entryRule) throws Exception {
@@ -181,7 +290,12 @@ public class ExpressionTestRunner {
     static List<String> check(TestCase tc, Result r) {
         List<String> problems = new ArrayList<>();
         if (r.lexError) {
-            problems.add("lexical error, parser not run");
+            if (tc.expectAccept) {
+                problems.add("lexical error, expected accept");
+                return problems;
+            }
+
+            // A lexical error is a valid rejection for an invalid test.
             return problems;
         }
         if (tc.expectAccept && !r.accepted) {
