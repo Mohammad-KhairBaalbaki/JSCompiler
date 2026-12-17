@@ -11,23 +11,47 @@ options {
 
 primary
     : literal
-    | IDENTIFIER
-    | OPEN_PAREN expression CLOSE_PAREN
     | functionExpression
+    | identifier
+    | THIS
+    | SUPER {checkSuper($SUPER);}
+    | classExpression
+    | templateLiteral
+    | REGEX_LITERAL
+    | IMPORT OPEN_PAREN assignmentExpression CLOSE_PAREN
+    | OPEN_PAREN expression CLOSE_PAREN
     | arrayLiteral
     | objectLiteral
     ;
 
+identifier
+    : IDENTIFIER | ASYNC | STATIC | OF | FROM | AS
+    ;
+
+templateLiteral
+    : TEMPLATE_LITERAL (TEMPLATE_TEXT | TEMPLATE_ESCAPE | TEMPLATE_DOLLAR
+      | TEMPLATE_INTERPOLATION_START expression CLOSE_BRACE)* TEMPLATE_END
+    ;
+
 arrayLiteral
-    : OPEN_BRACKET (expression (COMMA expression)*)? CLOSE_BRACKET
+    : OPEN_BRACKET (argument? COMMA)* argument? CLOSE_BRACKET
     ;
 
 objectLiteral
-    : OPEN_BRACE (property (COMMA property)*)? CLOSE_BRACE
+    : OPEN_BRACE (property (COMMA property)* COMMA?)? CLOSE_BRACE
     ;
 
 property
-    : propertyName COLON expression
+    : propertyKey COLON assignmentExpression
+    | identifier
+    | ELLIPSIS assignmentExpression
+    | methodDefinition
+    ;
+
+propertyKey
+    : propertyName | DOUBLE_STRING | SINGLE_STRING | INTEGER | FLOAT | BIGINT
+    | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER
+    | OPEN_BRACKET assignmentExpression CLOSE_BRACKET
     ;
 
 // ==========================================
@@ -112,6 +136,10 @@ propertyName
 
 arguments
     : OPEN_PAREN
-      (expression (COMMA expression)*)?
+      (argument (COMMA argument)* COMMA?)?
       CLOSE_PAREN
+    ;
+
+argument
+    : ELLIPSIS? assignmentExpression
     ;

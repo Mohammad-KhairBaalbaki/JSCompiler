@@ -3,7 +3,12 @@ parser grammar JSStatements;
 
 statement
     : block
-    | variableDeclaration statementEnd
+    | {if (_input.LA(1) != VAR) checkDeclaration();} variableDeclaration statementEnd
+    | {checkDeclaration();} classDeclaration
+    | labelledStatement
+    | THROW {!lineBreak()}? expression statementEnd
+    | DEBUGGER statementEnd
+    | forEachStatement
     | functionDeclaration
     | ifStatement
     | switchStatement
@@ -24,6 +29,7 @@ block
 
 statementEnd
     : SEMICOLON
+    | {_input.LA(1) == EOF || _input.LA(1) == CLOSE_BRACE || lineBreak()}?
     ;
 
 emptyStatement
@@ -60,7 +66,7 @@ tryStatement
     ;
 
 catchClause
-    : CATCH OPEN_PAREN IDENTIFIER CLOSE_PAREN block
+    : CATCH (OPEN_PAREN bindingTarget CLOSE_PAREN)? block
     ;
 
 finallyClause
@@ -85,13 +91,26 @@ doWhileStatement
     ;
 
 returnStatement
-    : RETURN expression? statementEnd
+    : RETURN {checkFunction($RETURN);} ({!lineBreak()}? expression)? statementEnd
     ;
 
 breakStatement
-    : BREAK statementEnd
+    : BREAK ({!lineBreak()}? identifier)? {checkJump($BREAK, $identifier.text);} statementEnd
     ;
 
 continueStatement
-    : CONTINUE statementEnd
+    : CONTINUE ({!lineBreak()}? identifier)? {checkJump($CONTINUE, $identifier.text);} statementEnd
+    ;
+
+labelledStatement
+    : identifier COLON statement
+    ;
+
+forEachStatement
+    : FOR OPEN_PAREN iterationTarget (OF assignmentExpression | IN expression) CLOSE_PAREN statement
+    | FOR AWAIT {checkFunction($AWAIT);} OPEN_PAREN iterationTarget OF assignmentExpression CLOSE_PAREN statement
+    ;
+
+iterationTarget
+    : (VAR | LET | CONST) bindingTarget | assignmentTarget | bindingPattern
     ;

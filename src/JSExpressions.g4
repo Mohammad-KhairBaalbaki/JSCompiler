@@ -4,7 +4,9 @@ parser grammar JSExpressions;
 memberExpression
     : primary
     | NEW memberExpression arguments?
-    | memberExpression DOT propertyName
+    | memberExpression DOT (propertyName | PRIVATE_IDENTIFIER)
+    | memberExpression OPTIONAL_CHAIN (propertyName | OPEN_BRACKET expression CLOSE_BRACKET | arguments)
+    | memberExpression templateLiteral
     | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
     | memberExpression arguments
     ;
@@ -14,7 +16,7 @@ memberExpression
 updateExpression
     : memberExpression
     | (INCREMENT | DECREMENT) updateTarget
-    | updateTarget (INCREMENT | DECREMENT)
+    | updateTarget {!lineBreak()}? (INCREMENT | DECREMENT)
     ;
 
 // Unary operators (!x, -x, +x, ~x, typeOf x, void x, delete x.name)
@@ -92,14 +94,13 @@ logicalORExpression
 
 // Nullish Coalescing (??)
 coalesceExpression
-    : coalesceExpression NULLISH bitwiseORExpression
-    | bitwiseORExpression
+    : bitwiseORExpression (NULLISH bitwiseORExpression)+
     ;
 
 // Short Circuit Expressions
 shortCircuitExpression
-    : logicalORExpression
-    | coalesceExpression
+    : coalesceExpression
+    | logicalORExpression
     ;
 
 
@@ -110,13 +111,17 @@ leftHandSideExpression
 
 // Valid assignment targets
 assignmentTarget
-    : IDENTIFIER
-    | IDENTIFIER
-      (arguments
-      | DOT propertyName
-      | OPEN_BRACKET expression CLOSE_BRACKET)*
-      (DOT propertyName
-      | OPEN_BRACKET expression CLOSE_BRACKET)
+    : identifier
+    | OPEN_PAREN assignmentTarget CLOSE_PAREN
+    | memberExpression (DOT (propertyName | PRIVATE_IDENTIFIER) | OPEN_BRACKET expression CLOSE_BRACKET)
+      {
+          for (MemberExpressionContext base = $ctx.memberExpression(); base != null; base = base.memberExpression()) {
+              if (base.OPTIONAL_CHAIN() != null) {
+                  notifyErrorListeners(base.start, "Invalid optional chain assignment", null);
+                  break;
+              }
+          }
+      }
     ;
 
 // Valid update targets (++x, x++, obj.value++, arr[0]--)
@@ -133,9 +138,10 @@ conditionalExpression
 
 // assignment
 assignmentExpression
-    : conditionalExpression
+    : arrowFunction
     | assignmentTarget assignmentOperator assignmentExpression
-    | arrowFunction
+    | bindingPattern ASSIGN assignmentExpression
+    | conditionalExpression
     | yieldExpression
     ;
 
@@ -162,18 +168,16 @@ assignmentOperator
 
 // Await expression
 awaitExpression
-    : AWAIT unaryExpression
+    : AWAIT {checkFunction($AWAIT);} unaryExpression
     ;
 
 // Yield expression
 yieldExpression
-    : YIELD MUL assignmentExpression
-    | YIELD assignmentExpression
-    | YIELD
+    : YIELD {checkFunction($YIELD);} ({!lineBreak()}? MUL? assignmentExpression)?
     ;
 
 
 //-------------------------------------------------------
 expression
-    : assignmentExpression
+    : assignmentExpression (COMMA assignmentExpression)*
     ;

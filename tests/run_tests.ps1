@@ -39,7 +39,7 @@ Write-Host "Build directory: $work"
 & java -cp $toolClasspath org.antlr.v4.Tool -Werror -Xexact-output-dir -o $generated (Join-Path $src 'JSLexer.g4')
 if ($LASTEXITCODE -ne 0) { throw 'Lexer generation failed.' }
 
-$parserGrammars = 'JSParser.g4', 'JSPrimary.g4', 'JSExpressions.g4', 'JSStatements.g4', 'JSFunctions.g4'
+$parserGrammars = 'JSParser.g4', 'JSPrimary.g4', 'JSExpressions.g4', 'JSStatements.g4', 'JSFunctions.g4', 'JSClasses.g4', 'JSModules.g4'
 foreach ($grammar in $parserGrammars) {
     Copy-Item -LiteralPath (Join-Path $src $grammar) -Destination $generated
 }

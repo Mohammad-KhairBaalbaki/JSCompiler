@@ -11,27 +11,27 @@ parameters
 
 // Normal parameter with optional default value
 parameter
-    : IDENTIFIER (ASSIGN assignmentExpression)?
+    : bindingTarget (ASSIGN assignmentExpression)?
     ;
 
 // Rest parameter must be last
 restParameter
-    : ELLIPSIS IDENTIFIER
+    : ELLIPSIS bindingTarget
     ;
 
 // Function declaration
 functionDeclaration
-    : (FUNCTION | ASYNC FUNCTION | FUNCTION MUL)
-      IDENTIFIER parameters block
+    : (ASYNC {!lineBreak()}?)? FUNCTION MUL?
+      identifier parameters block
     ;
 // Function expression
 functionExpression
-    : (FUNCTION | ASYNC FUNCTION | FUNCTION MUL)
-      IDENTIFIER? parameters block
+    : (ASYNC {!lineBreak()}?)? FUNCTION MUL?
+      identifier? parameters block
     ;
 
 // Arrow Function
 arrowFunction
-    : (IDENTIFIER | parameters) ARROW
+    : (ASYNC {!lineBreak()}?)? (identifier | parameters) {!lineBreak()}? ARROW
       (block | {_input.LA(1) != OPEN_BRACE}? assignmentExpression)
     ;

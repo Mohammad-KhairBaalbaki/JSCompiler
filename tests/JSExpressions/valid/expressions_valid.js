@@ -142,10 +142,12 @@ await x;
 await x + 1;
 await foo();
 await x * y;
-yield;
-yield x;
-yield x + 1;
-yield x = 10;
+function* values() {
+    yield;
+    yield x;
+    yield x + 1;
+    yield x = 10;
+}
 
 //advance
 a + b * c ** d;

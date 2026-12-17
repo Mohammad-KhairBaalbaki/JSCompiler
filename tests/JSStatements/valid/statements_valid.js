@@ -81,7 +81,7 @@ function sum(a, b) { return a + b; }
 (function () { x = 1; })();
 
 // case: function_then_semicolon
-// tree: (statement (functionDeclaration function f
+// tree: (statement (functionDeclaration function (identifier f)
 // tree: (statement (emptyStatement ;))
 // not-tree: expressionStatement
 function f() {};
@@ -113,7 +113,7 @@ do {
 x + 5;
 
 // case: function_statement
-// tree: (statement (functionDeclaration function greet
+// tree: (statement (functionDeclaration function (identifier greet)
 function greet() {
 }
 

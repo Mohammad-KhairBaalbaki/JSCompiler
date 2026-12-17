@@ -34,16 +34,15 @@ else { x = 1; }
 // error-at: 1:19
 while (a) { break 5; }
 
-// case: return_missing_semicolon
-// error-at: 1:25
-function f() { return x }
+// case: return_missing_separator
+function f() { return x y; }
 
 // case: anonymous_function
 // error-at: 1:1
 function () { x = 1; };
 
 // case: expression_missing_operand
-// error-at: 1:5
+// error-at: 1:3
 x + ;
 
 // case: variable_missing_name
@@ -51,10 +50,10 @@ x + ;
 let = 5;
 
 // case: missing_semicolon
-x + 5
+let x = 5 let y = 6;
 
-// case: do_while_missing_semicolon
-do { x++; } while (x < 10)
+// case: do_while_missing_condition
+do { x++; } while ()
 
 // case: unclosed_block
 {
