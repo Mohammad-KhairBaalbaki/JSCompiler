@@ -58,3 +58,35 @@ do { x++; } while ()
 // case: unclosed_block
 {
     let x = 1;
+
+// case: class_without_name
+// error-at: 1:1
+class { }
+
+// case: class_extends_without_parent
+class A extends { }
+
+// case: class_missing_body
+class A
+
+// case: class_method_missing_body
+// error-at: 1:19
+class A { speak() }
+
+// case: super_outside_class
+// error-at: 1:16
+function f() { super(); }
+
+// case: super_call_without_extends
+// error-at: 1:27
+class A { constructor() { super(); } }
+
+// case: class_in_if_without_block
+// error-at: 1:8
+if (x) class A {}
+
+// case: statement_in_class_body
+class A { return 1; }
+
+// case: class_missing_close_brace
+class A { speak() {}

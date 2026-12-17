@@ -120,3 +120,52 @@ function greet() {
 // case: variable_statement
 // tree: (statement (variableDeclaration let x = 10) (statementEnd ;))
 let x = 10;
+
+// case: class_empty
+// tree: (statement (classDeclaration class (identifier Empty)
+class Empty {}
+
+// case: class_extends
+// tree: (statement (classDeclaration class (identifier Dog) (classBody extends
+class Dog extends Animal {
+    constructor(name) { super(name); }
+    speak() { return this.name; }
+}
+
+// case: class_static_method
+class MathUtil { static add(a, b) { return a + b; } }
+
+// case: class_field
+class Counter { count = 0; increment() { this.count++; } }
+
+// case: class_get_set
+class Person {
+    get name() { return this._name; }
+    set name(v) { this._name = v; }
+}
+
+// case: class_private_field
+class Box { #value = 1; read() { return this.#value; } }
+
+// case: class_async_generator_methods
+class Store { async load() { await work(); } *items() { yield 1; } }
+
+// case: class_static_block
+class Config { static { init(); } }
+
+// case: class_expression
+// not-tree: classDeclaration
+const Animal = class { speak() { return 1; } };
+
+// case: class_in_block
+// tree: (block { (statement (classDeclaration
+{ class Inner {} }
+
+// case: class_extends_call
+class Base extends mixin(A, B) {}
+
+// case: class_super_method
+class Cat extends Animal { speak() { return super.speak(); } }
+
+// case: class_new_instance
+const d = new Dog("rex");
