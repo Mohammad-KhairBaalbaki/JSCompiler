@@ -6,6 +6,8 @@ statement
     | variableDeclaration statementEnd
     | functionDeclaration
     | ifStatement
+    | switchStatement
+    | tryStatement
     | forStatement
     | whileStatement
     | doWhileStatement
@@ -38,6 +40,31 @@ expressionStatement
 
 ifStatement
     : IF OPEN_PAREN expression CLOSE_PAREN statement (ELSE statement)?
+    ;
+
+switchStatement
+    : SWITCH OPEN_PAREN expression CLOSE_PAREN
+      OPEN_BRACE caseClause* (defaultClause caseClause*)? CLOSE_BRACE
+    ;
+
+caseClause
+    : CASE expression COLON statement*
+    ;
+
+defaultClause
+    : DEFAULT COLON statement*
+    ;
+
+tryStatement
+    : TRY block (catchClause finallyClause? | finallyClause)
+    ;
+
+catchClause
+    : CATCH OPEN_PAREN IDENTIFIER CLOSE_PAREN block
+    ;
+
+finallyClause
+    : FINALLY block
     ;
 
 forStatement

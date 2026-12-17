@@ -57,6 +57,36 @@ public interface JSParserListener extends ParseTreeListener {
 	 */
 	void exitPrimary(JSParser.PrimaryContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link JSParser#arrayLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void enterArrayLiteral(JSParser.ArrayLiteralContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#arrayLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void exitArrayLiteral(JSParser.ArrayLiteralContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#objectLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void enterObjectLiteral(JSParser.ObjectLiteralContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#objectLiteral}.
+	 * @param ctx the parse tree
+	 */
+	void exitObjectLiteral(JSParser.ObjectLiteralContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#property}.
+	 * @param ctx the parse tree
+	 */
+	void enterProperty(JSParser.PropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#property}.
+	 * @param ctx the parse tree
+	 */
+	void exitProperty(JSParser.PropertyContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JSParser#literal}.
 	 * @param ctx the parse tree
 	 */
@@ -396,6 +426,66 @@ public interface JSParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitIfStatement(JSParser.IfStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchStatement(JSParser.SwitchStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchStatement(JSParser.SwitchStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterCaseClause(JSParser.CaseClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitCaseClause(JSParser.CaseClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefaultClause(JSParser.DefaultClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefaultClause(JSParser.DefaultClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterTryStatement(JSParser.TryStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitTryStatement(JSParser.TryStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterCatchClause(JSParser.CatchClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitCatchClause(JSParser.CatchClauseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterFinallyClause(JSParser.FinallyClauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitFinallyClause(JSParser.FinallyClauseContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JSParser#forStatement}.
 	 * @param ctx the parse tree

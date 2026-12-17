@@ -14,6 +14,20 @@ primary
     | IDENTIFIER
     | OPEN_PAREN expression CLOSE_PAREN
     | functionExpression
+    | arrayLiteral
+    | objectLiteral
+    ;
+
+arrayLiteral
+    : OPEN_BRACKET (expression (COMMA expression)*)? CLOSE_BRACKET
+    ;
+
+objectLiteral
+    : OPEN_BRACE (property (COMMA property)*)? CLOSE_BRACE
+    ;
+
+property
+    : propertyName COLON expression
     ;
 
 // ==========================================

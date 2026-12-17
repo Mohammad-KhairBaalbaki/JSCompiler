@@ -40,6 +40,24 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPrimary(JSParser.PrimaryContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link JSParser#arrayLiteral}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArrayLiteral(JSParser.ArrayLiteralContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#objectLiteral}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitObjectLiteral(JSParser.ObjectLiteralContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#property}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitProperty(JSParser.PropertyContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link JSParser#literal}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -243,6 +261,42 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitIfStatement(JSParser.IfStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitchStatement(JSParser.SwitchStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCaseClause(JSParser.CaseClauseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDefaultClause(JSParser.DefaultClauseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTryStatement(JSParser.TryStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCatchClause(JSParser.CatchClauseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFinallyClause(JSParser.FinallyClauseContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#forStatement}.
 	 * @param ctx the parse tree

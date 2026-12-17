@@ -167,7 +167,8 @@ awaitExpression
 
 // Yield expression
 yieldExpression
-    : YIELD assignmentExpression
+    : YIELD MUL assignmentExpression
+    | YIELD assignmentExpression
     | YIELD
     ;
 

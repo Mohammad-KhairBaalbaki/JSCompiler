@@ -32,5 +32,6 @@ functionExpression
 
 // Arrow Function
 arrowFunction
-    : (IDENTIFIER | parameters) ARROW (assignmentExpression | block)
+    : (IDENTIFIER | parameters) ARROW
+      (block | {_input.LA(1) != OPEN_BRACE}? assignmentExpression)
     ;
