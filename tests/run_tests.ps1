@@ -57,6 +57,9 @@ try {
 
 $sources = @(Get-ChildItem -LiteralPath $generated -Filter '*.java' -File | ForEach-Object FullName)
 $sources += Join-Path $tests 'ParserTestRunner.java'
+if ($Part -in 'all', 'ast') {
+    $sources += Join-Path $tests 'NodeListTest.java'
+}
 foreach ($dir in 'app', 'ast', 'visitor') {
     $sources += Get-ChildItem -LiteralPath (Join-Path $src $dir) -Recurse -Filter '*.java' -File | ForEach-Object FullName
 }
@@ -138,6 +141,10 @@ if ($Part -in 'all', 'parser') {
 }
 
 if ($Part -in 'all', 'ast') {
+    & java -cp $testClasspath NodeListTest
+    if ($LASTEXITCODE -ne 0) { throw 'NodeList test failed.' }
+    $totalPassed++
+    $summary = @($summary) + ('{0,-12} {1,6} {2,6}' -f 'NodeList', 1, 0)
     $astPassed = 0
     $astFailed = 0
     $cases = @(Get-ChildItem -LiteralPath (Join-Path $tests 'ast') -File -Filter '*.js')

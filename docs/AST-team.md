@@ -26,6 +26,27 @@ git switch -c ast-primary --no-track origin/AST
 - ماسة، راجعي فحص الإسناد في `assignmentTarget` بعد وسم بدائل `memberExpression`. حافظي على تمرير مستويات الأولوية ذات الابن الوحيد.
 - كل عضو يضيف وسماً لكل بديل وتابع زيارة مقابلاً. قد تتغيّر أسماء السياقات بعد التوليد. لا تعدّلوا ملفات `src/generated` يدوياً. حلّوا تعارضات القواعد ثم أعيدوا التوليد. يبقى `TodoNode` مؤقتاً في الأجزاء غير المنجزة.
 
+## نقل القوائم بين توابع الزيارة
+
+يستطيع كل زائر يرث من `PrimaryBuilder` استخدام `visitList`. استوردوا `ast.NodeList` و`ast.ASTNode` و`java.util.List` و`java.util.ArrayList`. لا حاجة لإنشاء صف خاص لكل نوع من القوائم.
+
+في تابع زيارة المعاملات، اجمعي المعاملات بترتيبها وأضيفي معامل الباقي في النهاية. يحتاج كل من `parameter` و`restParameter` إلى تابع زيارة يبني العقدة المناسبة.
+
+```java
+List<ASTNode> params = new ArrayList<>();
+for (var param : ctx.parameter()) params.add(visit(param));
+if (ctx.restParameter() != null) params.add(visit(ctx.restParameter()));
+return new NodeList(params);
+```
+
+في تابع زيارة تعريف الدالة استخرجي القائمة ومرّريها إلى باني الدالة.
+
+```java
+List<ASTNode> params = visitList(ctx.parameters());
+```
+
+تعيد الأقواس الفارغة قائمة فارغة. إذا كانت القاعدة نفسها اختيارية فتحقّقوا من وجودها قبل استدعاء `visitList`. في الدالة السهمية ذات المعامل المفرد دون أقواس استخدموا `List.of(visit(ctx.identifier()))`. القائمة المعادة للقراءة فقط. لا تخزّنوا الغلاف `NodeList` داخل الشجرة، فطباعته تسبّب خطأ متعمّداً.
+
 ## التوليد والفحص
 
 من جذر المشروع في PowerShell باستخدام JDK 23 ومكتبات ANTLR المرفقة، نفّذوا ما يلي بعد تعديل القواعد.
