@@ -21,6 +21,13 @@ public class PrimaryBuilder extends JSParserBaseVisitor<ASTNode> {
         return new Literal(ctx.getText());
     }
 
+    @Override
+    public ASTNode visitPropertyKey(JSParser.PropertyKeyContext ctx) {
+        if (ctx.assignmentExpression() != null) return visit(ctx.assignmentExpression());
+        if (ctx.propertyName() != null) return new Identifier(ctx.propertyName().getText());
+        return new Literal(ctx.getText());
+    }
+
     // Temporary while the other builders are under development.
     @Override
     public ASTNode visitChildren(RuleNode node) {

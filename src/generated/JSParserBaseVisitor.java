@@ -25,49 +25,84 @@ public class JSParserBaseVisitor<T> extends AbstractParseTreeVisitor<T> implemen
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitVariableDeclaration(JSParser.VariableDeclarationContext ctx) { return visitChildren(ctx); }
+	@Override public T visitLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitVariableDeclarator(JSParser.VariableDeclaratorContext ctx) { return visitChildren(ctx); }
+	@Override public T visitConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitConstDeclarator(JSParser.ConstDeclaratorContext ctx) { return visitChildren(ctx); }
+	@Override public T visitIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitBindingTarget(JSParser.BindingTargetContext ctx) { return visitChildren(ctx); }
+	@Override public T visitPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitBindingPattern(JSParser.BindingPatternContext ctx) { return visitChildren(ctx); }
+	@Override public T visitConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitBindingElement(JSParser.BindingElementContext ctx) { return visitChildren(ctx); }
+	@Override public T visitBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitBindingProperty(JSParser.BindingPropertyContext ctx) { return visitChildren(ctx); }
+	@Override public T visitBindingPatternNode(JSParser.BindingPatternNodeContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitArrayPatternNode(JSParser.ArrayPatternNodeContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitObjectPatternNode(JSParser.ObjectPatternNodeContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitBindingElementNode(JSParser.BindingElementNodeContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *

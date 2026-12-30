@@ -20,75 +20,149 @@ public interface JSParserListener extends ParseTreeListener {
 	 */
 	void exitProgram(JSParser.ProgramContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#variableDeclaration}.
+	 * Enter a parse tree produced by the {@code LetVarDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void enterVariableDeclaration(JSParser.VariableDeclarationContext ctx);
+	void enterLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#variableDeclaration}.
+	 * Exit a parse tree produced by the {@code LetVarDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void exitVariableDeclaration(JSParser.VariableDeclarationContext ctx);
+	void exitLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#variableDeclarator}.
+	 * Enter a parse tree produced by the {@code ConstDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void enterVariableDeclarator(JSParser.VariableDeclaratorContext ctx);
+	void enterConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#variableDeclarator}.
+	 * Exit a parse tree produced by the {@code ConstDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void exitVariableDeclarator(JSParser.VariableDeclaratorContext ctx);
+	void exitConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#constDeclarator}.
+	 * Enter a parse tree produced by the {@code IdentifierDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void enterConstDeclarator(JSParser.ConstDeclaratorContext ctx);
+	void enterIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#constDeclarator}.
+	 * Exit a parse tree produced by the {@code IdentifierDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void exitConstDeclarator(JSParser.ConstDeclaratorContext ctx);
+	void exitIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#bindingTarget}.
+	 * Enter a parse tree produced by the {@code PatternDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingTarget(JSParser.BindingTargetContext ctx);
+	void enterPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#bindingTarget}.
+	 * Exit a parse tree produced by the {@code PatternDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingTarget(JSParser.BindingTargetContext ctx);
+	void exitPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#bindingPattern}.
+	 * Enter a parse tree produced by the {@code ConstDeclaratorNode}
+	 * labeled alternative in {@link JSParser#constDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingPattern(JSParser.BindingPatternContext ctx);
+	void enterConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#bindingPattern}.
+	 * Exit a parse tree produced by the {@code ConstDeclaratorNode}
+	 * labeled alternative in {@link JSParser#constDeclarator}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingPattern(JSParser.BindingPatternContext ctx);
+	void exitConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#bindingElement}.
+	 * Enter a parse tree produced by the {@code BindingIdentifierNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingElement(JSParser.BindingElementContext ctx);
+	void enterBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#bindingElement}.
+	 * Exit a parse tree produced by the {@code BindingIdentifierNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingElement(JSParser.BindingElementContext ctx);
+	void exitBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#bindingProperty}.
+	 * Enter a parse tree produced by the {@code BindingPatternNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 */
-	void enterBindingProperty(JSParser.BindingPropertyContext ctx);
+	void enterBindingPatternNode(JSParser.BindingPatternNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#bindingProperty}.
+	 * Exit a parse tree produced by the {@code BindingPatternNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 */
-	void exitBindingProperty(JSParser.BindingPropertyContext ctx);
+	void exitBindingPatternNode(JSParser.BindingPatternNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ArrayPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterArrayPatternNode(JSParser.ArrayPatternNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ArrayPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitArrayPatternNode(JSParser.ArrayPatternNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ObjectPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterObjectPatternNode(JSParser.ObjectPatternNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ObjectPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitObjectPatternNode(JSParser.ObjectPatternNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BindingElementNode}
+	 * labeled alternative in {@link JSParser#bindingElement}.
+	 * @param ctx the parse tree
+	 */
+	void enterBindingElementNode(JSParser.BindingElementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BindingElementNode}
+	 * labeled alternative in {@link JSParser#bindingElement}.
+	 * @param ctx the parse tree
+	 */
+	void exitBindingElementNode(JSParser.BindingElementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code KeyedBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code KeyedBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ShorthandBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 */
+	void enterShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ShorthandBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 */
+	void exitShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JSParser#primary}.
 	 * @param ctx the parse tree

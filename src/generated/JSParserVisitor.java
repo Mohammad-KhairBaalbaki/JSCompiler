@@ -18,47 +18,89 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitProgram(JSParser.ProgramContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#variableDeclaration}.
+	 * Visit a parse tree produced by the {@code LetVarDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitVariableDeclaration(JSParser.VariableDeclarationContext ctx);
+	T visitLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#variableDeclarator}.
+	 * Visit a parse tree produced by the {@code ConstDeclarationNode}
+	 * labeled alternative in {@link JSParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitVariableDeclarator(JSParser.VariableDeclaratorContext ctx);
+	T visitConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#constDeclarator}.
+	 * Visit a parse tree produced by the {@code IdentifierDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitConstDeclarator(JSParser.ConstDeclaratorContext ctx);
+	T visitIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#bindingTarget}.
+	 * Visit a parse tree produced by the {@code PatternDeclaratorNode}
+	 * labeled alternative in {@link JSParser#variableDeclarator}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBindingTarget(JSParser.BindingTargetContext ctx);
+	T visitPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#bindingPattern}.
+	 * Visit a parse tree produced by the {@code ConstDeclaratorNode}
+	 * labeled alternative in {@link JSParser#constDeclarator}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBindingPattern(JSParser.BindingPatternContext ctx);
+	T visitConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#bindingElement}.
+	 * Visit a parse tree produced by the {@code BindingIdentifierNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBindingElement(JSParser.BindingElementContext ctx);
+	T visitBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#bindingProperty}.
+	 * Visit a parse tree produced by the {@code BindingPatternNode}
+	 * labeled alternative in {@link JSParser#bindingTarget}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBindingProperty(JSParser.BindingPropertyContext ctx);
+	T visitBindingPatternNode(JSParser.BindingPatternNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ArrayPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArrayPatternNode(JSParser.ArrayPatternNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ObjectPatternNode}
+	 * labeled alternative in {@link JSParser#bindingPattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitObjectPatternNode(JSParser.ObjectPatternNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code BindingElementNode}
+	 * labeled alternative in {@link JSParser#bindingElement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBindingElementNode(JSParser.BindingElementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code KeyedBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ShorthandBindingPropertyNode}
+	 * labeled alternative in {@link JSParser#bindingProperty}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#primary}.
 	 * @param ctx the parse tree

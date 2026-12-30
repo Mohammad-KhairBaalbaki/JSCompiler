@@ -86,36 +86,37 @@ prog
     ;
 
 variableDeclaration
-    : (LET | VAR) variableDeclarator (COMMA variableDeclarator)*
-    | CONST constDeclarator (COMMA constDeclarator)*
+    : (LET | VAR) variableDeclarator (COMMA variableDeclarator)* # LetVarDeclarationNode
+    | CONST constDeclarator (COMMA constDeclarator)*             # ConstDeclarationNode
     ;
 
 variableDeclarator
-    : identifier (ASSIGN assignmentExpression)?
-    | bindingPattern ASSIGN assignmentExpression
+    : identifier (ASSIGN assignmentExpression)? # IdentifierDeclaratorNode
+    | bindingPattern ASSIGN assignmentExpression # PatternDeclaratorNode
     ;
 
 constDeclarator
-    : bindingTarget ASSIGN assignmentExpression
+    : bindingTarget ASSIGN assignmentExpression # ConstDeclaratorNode
     ;
 
 //Generalize binding destinations
 bindingTarget
-    : identifier | bindingPattern
+    : identifier     # BindingIdentifierNode
+    | bindingPattern # BindingPatternNode
     ;
 
 //Support array and object destructuring
 bindingPattern
-    : OPEN_BRACKET (bindingElement? COMMA)* (bindingElement | ELLIPSIS bindingTarget)? CLOSE_BRACKET
-    | OPEN_BRACE (bindingProperty COMMA)* (bindingProperty | ELLIPSIS identifier)? CLOSE_BRACE
+    : OPEN_BRACKET (bindingElement? COMMA)* (bindingElement | ELLIPSIS bindingTarget)? CLOSE_BRACKET # ArrayPatternNode
+    | OPEN_BRACE (bindingProperty COMMA)* (bindingProperty | ELLIPSIS identifier)? CLOSE_BRACE       # ObjectPatternNode
     ;
 
 //Support default values and nesting
 bindingElement
-    : bindingTarget (ASSIGN assignmentExpression)?
+    : bindingTarget (ASSIGN assignmentExpression)? # BindingElementNode
     ;
 //Support property extraction and renaming
 bindingProperty
-    : propertyKey COLON bindingElement
-    | identifier (ASSIGN assignmentExpression)?
+    : propertyKey COLON bindingElement        # KeyedBindingPropertyNode
+    | identifier (ASSIGN assignmentExpression)? # ShorthandBindingPropertyNode
     ;

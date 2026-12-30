@@ -1,0 +1,45 @@
+Program
+  body:
+    VariableDeclaration [let]
+      declarations:
+        VariableDeclarator
+          id: ArrayPattern
+            elements:
+              null
+              Identifier [a]
+              null
+              ArrayPattern
+                elements:
+                  Identifier [b]
+              AssignmentPattern
+                left: Identifier [c]
+                right: Literal [1]
+              RestElement
+                argument: Identifier [tail]
+          init: Identifier [rows]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: ObjectPattern
+            properties:
+              Property [computed=false, shorthand=true]
+                key: Identifier [name]
+                value: Identifier [name]
+              Property [computed=false, shorthand=true]
+                key: Identifier [age]
+                value: AssignmentPattern
+                  left: Identifier [age]
+                  right: Literal [18]
+              Property [computed=false, shorthand=false]
+                key: Identifier [user]
+                value: ObjectPattern
+                  properties:
+                    Property [computed=false, shorthand=false]
+                      key: Identifier [id]
+                      value: Identifier [uid]
+              Property [computed=true, shorthand=false]
+                key: Identifier [key]
+                value: Identifier [value]
+              RestElement
+                argument: Identifier [other]
+          init: Identifier [data]

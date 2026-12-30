@@ -29,85 +29,145 @@ public class JSParserBaseListener implements JSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterVariableDeclaration(JSParser.VariableDeclarationContext ctx) { }
+	@Override public void enterLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitVariableDeclaration(JSParser.VariableDeclarationContext ctx) { }
+	@Override public void exitLetVarDeclarationNode(JSParser.LetVarDeclarationNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterVariableDeclarator(JSParser.VariableDeclaratorContext ctx) { }
+	@Override public void enterConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitVariableDeclarator(JSParser.VariableDeclaratorContext ctx) { }
+	@Override public void exitConstDeclarationNode(JSParser.ConstDeclarationNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterConstDeclarator(JSParser.ConstDeclaratorContext ctx) { }
+	@Override public void enterIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitConstDeclarator(JSParser.ConstDeclaratorContext ctx) { }
+	@Override public void exitIdentifierDeclaratorNode(JSParser.IdentifierDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingTarget(JSParser.BindingTargetContext ctx) { }
+	@Override public void enterPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingTarget(JSParser.BindingTargetContext ctx) { }
+	@Override public void exitPatternDeclaratorNode(JSParser.PatternDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingPattern(JSParser.BindingPatternContext ctx) { }
+	@Override public void enterConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingPattern(JSParser.BindingPatternContext ctx) { }
+	@Override public void exitConstDeclaratorNode(JSParser.ConstDeclaratorNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingElement(JSParser.BindingElementContext ctx) { }
+	@Override public void enterBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingElement(JSParser.BindingElementContext ctx) { }
+	@Override public void exitBindingIdentifierNode(JSParser.BindingIdentifierNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBindingProperty(JSParser.BindingPropertyContext ctx) { }
+	@Override public void enterBindingPatternNode(JSParser.BindingPatternNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBindingProperty(JSParser.BindingPropertyContext ctx) { }
+	@Override public void exitBindingPatternNode(JSParser.BindingPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterArrayPatternNode(JSParser.ArrayPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitArrayPatternNode(JSParser.ArrayPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterObjectPatternNode(JSParser.ObjectPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitObjectPatternNode(JSParser.ObjectPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterBindingElementNode(JSParser.BindingElementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitBindingElementNode(JSParser.BindingElementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitShorthandBindingPropertyNode(JSParser.ShorthandBindingPropertyNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
