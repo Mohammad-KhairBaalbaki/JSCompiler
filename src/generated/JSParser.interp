@@ -271,7 +271,7 @@ TEMPLATE_TEXT
 TEMPLATE_DOLLAR
 
 rule names:
-program
+prog
 variableDeclaration
 variableDeclarator
 constDeclarator

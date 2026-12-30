@@ -1,0 +1,19 @@
+Program
+  body:
+    VariableDeclaration [let]
+      declarations:
+        VariableDeclarator
+          id: Identifier [x]
+          init: Literal [1]
+        VariableDeclarator
+          id: Identifier [y]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [z]
+          init: Literal [null]
+    VariableDeclaration [var]
+      declarations:
+        VariableDeclarator
+          id: Identifier [copy]
+          init: Identifier [x]

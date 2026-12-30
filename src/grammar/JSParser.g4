@@ -81,8 +81,8 @@ import JSPrimary, JSExpressions, JSStatements, JSFunctions, JSClasses, JSModules
     }
 }
 
-program
-    : (statement | importDeclaration | exportDeclaration)* EOF
+prog
+    : (statement | importDeclaration | exportDeclaration)* EOF # Program
     ;
 
 variableDeclaration

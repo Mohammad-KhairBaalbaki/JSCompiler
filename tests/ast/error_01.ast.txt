@@ -1,0 +1,3 @@
+Parser error at 1:9 mismatched input ';' expecting {'true', 'false', 'function', 'async', 'await', 'yield', 'class', 'super', 'this', 'new', 'delete', 'static', 'import', 'from', 'as', 'of', 'typeof', 'void', 'null', BIGINT, HEX_NUMBER, OCTAL_NUMBER, BINARY_NUMBER, FLOAT, INTEGER, DOUBLE_STRING, SINGLE_STRING, TEMPLATE_LITERAL, REGEX_LITERAL, '++', '--', '+', '-', '~', '!', '(', '{', '[', IDENTIFIER}
+
+Parsing failed!

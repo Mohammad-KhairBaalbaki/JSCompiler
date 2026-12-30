@@ -8,12 +8,14 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
  */
 public interface JSParserListener extends ParseTreeListener {
 	/**
-	 * Enter a parse tree produced by {@link JSParser#program}.
+	 * Enter a parse tree produced by the {@code Program}
+	 * labeled alternative in {@link JSParser#prog}.
 	 * @param ctx the parse tree
 	 */
 	void enterProgram(JSParser.ProgramContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#program}.
+	 * Exit a parse tree produced by the {@code Program}
+	 * labeled alternative in {@link JSParser#prog}.
 	 * @param ctx the parse tree
 	 */
 	void exitProgram(JSParser.ProgramContext ctx);

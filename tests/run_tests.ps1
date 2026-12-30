@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all', 'primary', 'expressions', 'statements', 'functions', 'parser')]
+    [ValidateSet('all', 'primary', 'expressions', 'statements', 'functions', 'parser', 'ast')]
     [string]$Part = 'all',
     [switch]$ShowTree
 )
@@ -13,7 +13,7 @@ $suites = [ordered]@{
     functions = 'JSFunctions'
     parser = 'JSParser'
 }
-$selectedSuites = if ($Part -eq 'all') { $suites.Keys } else { $Part }
+$selectedSuites = if ($Part -eq 'all') { $suites.Keys } elseif ($Part -ne 'ast') { $Part }
 $repo = Split-Path -Parent $PSScriptRoot
 $tests = $PSScriptRoot
 $src = Join-Path $repo 'src'
@@ -57,8 +57,9 @@ try {
 
 $sources = @(Get-ChildItem -LiteralPath $generated -Filter '*.java' -File | ForEach-Object FullName)
 $sources += Join-Path $tests 'ParserTestRunner.java'
-$sources += Join-Path $src 'app\Main.java'
-$sources += Join-Path $src 'app\ParserMain.java'
+foreach ($dir in 'app', 'ast', 'visitor') {
+    $sources += Get-ChildItem -LiteralPath (Join-Path $src $dir) -Recurse -Filter '*.java' -File | ForEach-Object FullName
+}
 & javac -encoding UTF-8 -cp $runtime -d $classes $sources
 if ($LASTEXITCODE -ne 0) { throw 'Java compilation failed.' }
 
@@ -69,7 +70,7 @@ $unreportedSuites = 0
 $exitCode = 0
 $summary = foreach ($suite in $selectedSuites) {
     Write-Host "`nRunning $suite tests"
-    $runnerArgs = @('generated.JSParser', 'program', (Join-Path $tests $suites[$suite]))
+    $runnerArgs = @('generated.JSParser', 'prog', (Join-Path $tests $suites[$suite]))
     if ($ShowTree) { $runnerArgs += '--tree' }
 
     $output = @()
@@ -134,6 +135,31 @@ if ($Part -in 'all', 'parser') {
     $totalPassed += $cliPassed
     $totalFailed += $cliFailed
     $summary = @($summary) + ('{0,-12} {1,6} {2,6}' -f 'ParserMain', $cliPassed, $cliFailed)
+}
+
+if ($Part -in 'all', 'ast') {
+    $astPassed = 0
+    $astFailed = 0
+    $cases = @(Get-ChildItem -LiteralPath (Join-Path $tests 'ast') -File -Filter '*.js')
+    if (!$cases.Count) { throw 'No AST cases found.' }
+    foreach ($case in $cases) {
+        $reference = [IO.Path]::ChangeExtension($case.FullName, 'ast.txt')
+        $expected = (Get-Content -LiteralPath $reference -Encoding UTF8) -join "`n"
+        $actual = (& java -cp $testClasspath app.ASTMain $case.FullName) -join "`n"
+        if ($LASTEXITCODE -eq 0 -and $actual -and $actual -ceq $expected -and
+                $actual -notmatch '(?m)^\s*(?:\w+: )?TodoNode \[') {
+            Write-Host "PASS  $($case.Name)"
+            $astPassed++
+        } else {
+            Write-Host "FAIL  $($case.Name) (expected $reference)"
+            Write-Host $actual
+            $astFailed++
+            $exitCode = 1
+        }
+    }
+    $totalPassed += $astPassed
+    $totalFailed += $astFailed
+    $summary = @($summary) + ('{0,-12} {1,6} {2,6}' -f 'ASTMain', $astPassed, $astFailed)
 }
 
 Write-Host "`nTest summary"

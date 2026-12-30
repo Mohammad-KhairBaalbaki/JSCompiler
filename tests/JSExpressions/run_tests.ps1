@@ -41,12 +41,12 @@ if ($Mode -eq 'probe') {
 parser grammar M2Probe;
 options { tokenVocab = JSLexer; }
 import JSParser;
-testProgram : program ;
+testProgram : prog ;
 '@
     Set-Content -LiteralPath (Join-Path $gen 'M2Probe.g4') -Value $probe -Encoding ASCII
     $grammar = 'M2Probe.g4'; $parserClass = 'generated.M2Probe'; $rule = 'testProgram'
 } else {
-    $grammar = 'JSParser.g4'; $parserClass = 'generated.JSParser'; $rule = 'program'
+    $grammar = 'JSParser.g4'; $parserClass = 'generated.JSParser'; $rule = 'prog'
 }
 
 Push-Location $gen

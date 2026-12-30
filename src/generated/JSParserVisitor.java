@@ -11,7 +11,8 @@ import org.antlr.v4.runtime.tree.ParseTreeVisitor;
  */
 public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	/**
-	 * Visit a parse tree produced by {@link JSParser#program}.
+	 * Visit a parse tree produced by the {@code Program}
+	 * labeled alternative in {@link JSParser#prog}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */

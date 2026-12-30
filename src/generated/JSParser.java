@@ -41,7 +41,7 @@ public class JSParser extends Parser {
 		MALFORMED_NUMBER=127, UNKNOWN=128, TEMPLATE_END=129, TEMPLATE_INTERPOLATION_START=130, 
 		TEMPLATE_ESCAPE=131, TEMPLATE_TEXT=132, TEMPLATE_DOLLAR=133;
 	public static final int
-		RULE_program = 0, RULE_variableDeclaration = 1, RULE_variableDeclarator = 2, 
+		RULE_prog = 0, RULE_variableDeclaration = 1, RULE_variableDeclarator = 2, 
 		RULE_constDeclarator = 3, RULE_bindingTarget = 4, RULE_bindingPattern = 5, 
 		RULE_bindingElement = 6, RULE_bindingProperty = 7, RULE_primary = 8, RULE_identifier = 9, 
 		RULE_templateLiteral = 10, RULE_arrayLiteral = 11, RULE_objectLiteral = 12, 
@@ -70,7 +70,7 @@ public class JSParser extends Parser {
 		RULE_importSpecifier = 83, RULE_exportDeclaration = 84, RULE_exportSpecifier = 85;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"program", "variableDeclaration", "variableDeclarator", "constDeclarator", 
+			"prog", "variableDeclaration", "variableDeclarator", "constDeclarator", 
 			"bindingTarget", "bindingPattern", "bindingElement", "bindingProperty", 
 			"primary", "identifier", "templateLiteral", "arrayLiteral", "objectLiteral", 
 			"property", "propertyKey", "literal", "propertyName", "arguments", "argument", 
@@ -270,7 +270,19 @@ public class JSParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class ProgramContext extends ParserRuleContext {
+	public static class ProgContext extends ParserRuleContext {
+		public ProgContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_prog; }
+	 
+		public ProgContext() { }
+		public void copyFrom(ProgContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ProgramContext extends ProgContext {
 		public TerminalNode EOF() { return getToken(JSParser.EOF, 0); }
 		public List<StatementContext> statement() {
 			return getRuleContexts(StatementContext.class);
@@ -290,10 +302,7 @@ public class JSParser extends Parser {
 		public ExportDeclarationContext exportDeclaration(int i) {
 			return getRuleContext(ExportDeclarationContext.class,i);
 		}
-		public ProgramContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_program; }
+		public ProgramContext(ProgContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
 			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterProgram(this);
@@ -309,11 +318,12 @@ public class JSParser extends Parser {
 		}
 	}
 
-	public final ProgramContext program() throws RecognitionException {
-		ProgramContext _localctx = new ProgramContext(_ctx, getState());
-		enterRule(_localctx, 0, RULE_program);
+	public final ProgContext prog() throws RecognitionException {
+		ProgContext _localctx = new ProgContext(_ctx, getState());
+		enterRule(_localctx, 0, RULE_prog);
 		try {
 			int _alt;
+			_localctx = new ProgramContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(177);

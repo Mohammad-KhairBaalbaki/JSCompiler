@@ -1,6 +1,6 @@
 // case: comment_only
 // comment
-// tree: (program <EOF>)
+// tree: (prog <EOF>)
 
 // case: empty_program
 

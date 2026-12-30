@@ -2,6 +2,7 @@ package app;
 
 import generated.JSLexer;
 import generated.JSParser;
+import visitor.ASTBuilder;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 import java.io.*;
@@ -10,6 +11,10 @@ import java.util.*;
 public class ParserMain {
 
     public static void main(String[] args) throws Exception {
+        run(args, false);
+    }
+
+    static void run(String[] args, boolean printAst) throws IOException {
 
         String inputFile = args.length > 0 ? args[0] : "parser_test.js";
 
@@ -72,7 +77,7 @@ public class ParserMain {
             parserTokenList.add(token);
         }
 
-        System.out.println("Lexical Errors: " + lexicalErrors.size());
+        if (!printAst) System.out.println("Lexical Errors: " + lexicalErrors.size());
 
         for (String error : lexicalErrors) {
             System.out.println(error);
@@ -109,20 +114,26 @@ public class ParserMain {
         });
 
         // 6. Start parsing
-        ParseTree tree = parser.program();
+        ParseTree tree = parser.prog();
 
         // 7. Display results
-        System.out.println("\n--- Parse Tree ---");
-        System.out.println(tree.toStringTree(parser));
+        if (!printAst) {
+            System.out.println("\n--- Parse Tree ---");
+            System.out.println(tree.toStringTree(parser));
+        }
 
-        System.out.println("\nSyntax Errors: " + syntaxErrors.size());
+        if (!printAst) System.out.println("\nSyntax Errors: " + syntaxErrors.size());
 
         for (String error : syntaxErrors) {
             System.out.println(error);
         }
 
         if (syntaxErrors.isEmpty()) {
-            System.out.println("\nParsing completed successfully!");
+            if (printAst) {
+                System.out.println(new ASTBuilder().visit(tree).prettyPrint(""));
+            } else {
+                System.out.println("\nParsing completed successfully!");
+            }
         } else {
             System.out.println("\nParsing failed!");
         }

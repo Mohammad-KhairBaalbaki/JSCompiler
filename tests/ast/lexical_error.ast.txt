@@ -1,0 +1,2 @@
+Lexical error at 1:9 : @
+Parsing stopped because of lexical errors.
