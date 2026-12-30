@@ -1,4 +1,7 @@
+package app;
 
+import generated.JSLexer;
+import generated.JSParser;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 import java.io.*;

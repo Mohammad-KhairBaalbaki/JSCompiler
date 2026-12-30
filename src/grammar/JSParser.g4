@@ -5,7 +5,7 @@ options { tokenVocab = JSLexer; }
 import JSPrimary, JSExpressions, JSStatements, JSFunctions, JSClasses, JSModules;
 
 @members {
-    // Whitespace and comments have already been filtered by ParserMain.
+    // Whitespace and comments
     private boolean lineBreak() {
         Token left = _input.LT(-1), right = _input.LT(1);
         if (left == null || left.getInputStream() == null) return false;
@@ -99,19 +99,22 @@ constDeclarator
     : bindingTarget ASSIGN assignmentExpression
     ;
 
+//Generalize binding destinations
 bindingTarget
     : identifier | bindingPattern
     ;
 
+//Support array and object destructuring
 bindingPattern
     : OPEN_BRACKET (bindingElement? COMMA)* (bindingElement | ELLIPSIS bindingTarget)? CLOSE_BRACKET
     | OPEN_BRACE (bindingProperty COMMA)* (bindingProperty | ELLIPSIS identifier)? CLOSE_BRACE
     ;
 
+//Support default values and nesting
 bindingElement
     : bindingTarget (ASSIGN assignmentExpression)?
     ;
-
+//Support property extraction and renaming
 bindingProperty
     : propertyKey COLON bindingElement
     | identifier (ASSIGN assignmentExpression)?

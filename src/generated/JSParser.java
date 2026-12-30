@@ -1,4 +1,5 @@
-// Generated from src/JSParser.g4 by ANTLR 4.13.2
+// Generated from src/grammar/JSParser.g4 by ANTLR 4.13.2
+package generated;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.*;
@@ -188,7 +189,7 @@ public class JSParser extends Parser {
 	public ATN getATN() { return _ATN; }
 
 
-	    // Whitespace and comments have already been filtered by ParserMain.
+	    // Whitespace and comments
 	    private boolean lineBreak() {
 	        Token left = _input.LT(-1), right = _input.LT(1);
 	        if (left == null || left.getInputStream() == null) return false;

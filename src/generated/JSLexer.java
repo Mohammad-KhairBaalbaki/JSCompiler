@@ -1,4 +1,5 @@
-// Generated from src/JSLexer.g4 by ANTLR 4.13.2
+// Generated from src/grammar/JSLexer.g4 by ANTLR 4.13.2
+package generated;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.Token;

@@ -54,9 +54,6 @@ propertyKey
     | OPEN_BRACKET assignmentExpression CLOSE_BRACKET
     ;
 
-// ==========================================
-// 2. Literals
-// ==========================================
 
 literal
     : INTEGER
@@ -72,9 +69,6 @@ literal
     | NULL_LITERAL
     ;
 
-// ==========================================
-// 3. Property Names
-// ==========================================
 
 propertyName
     : IDENTIFIER

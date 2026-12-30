@@ -8,11 +8,13 @@ $ErrorActionPreference = 'Stop'
 
 $repo    = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $tests   = $PSScriptRoot
-$src     = Join-Path $repo 'src'
+$src     = Join-Path $repo 'src\grammar'
 $runtime = Join-Path $repo 'lib\antlr4-runtime-4.13.2.jar'
 
 if ($env:ANTLR4_TOOL_JAR -and (Test-Path -LiteralPath $env:ANTLR4_TOOL_JAR)) {
-    $toolCp = $env:ANTLR4_TOOL_JAR
+    $toolCp = (Resolve-Path -LiteralPath $env:ANTLR4_TOOL_JAR).Path
+} elseif (Test-Path -LiteralPath (Join-Path $repo 'lib\antlr-4.13.2-complete.jar')) {
+    $toolCp = Join-Path $repo 'lib\antlr-4.13.2-complete.jar'
 } else {
     $pluginJar = Get-ChildItem -Path (Join-Path $env:APPDATA 'JetBrains\*\plugins\intellij-plugin-v4\lib\antlr4-4.13.2.jar') -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -28,49 +30,27 @@ $classes = Join-Path $work 'classes'
 New-Item -ItemType Directory -Path $gen, $classes -Force | Out-Null
 Write-Host "Work folder: $work"
 
-& java -cp $toolCp org.antlr.v4.Tool -Werror -Xexact-output-dir -o $gen (Join-Path $src 'JSLexer.g4')
+& java -cp $toolCp org.antlr.v4.Tool -package generated -Werror -Xexact-output-dir -o $gen (Join-Path $src 'JSLexer.g4')
 if ($LASTEXITCODE) { throw 'Lexer generation failed' }
 
+# Both focused entry points need the shared rules and Java checks in JSParser.
+Copy-Item -Path (Join-Path $src 'JS*.g4') -Destination $gen
 if ($Mode -eq 'probe') {
-    Copy-Item -LiteralPath (Join-Path $src 'JSStatements.g4') -Destination $gen
     $probe = @'
 parser grammar M3Probe;
 options { tokenVocab = JSLexer; }
-import JSStatements;
-
-testProgram : statement* EOF ;
-
-variableDeclaration : (VAR | LET | CONST) variableDeclarator (COMMA variableDeclarator)* ;
-variableDeclarator  : IDENTIFIER (ASSIGN expression)? ;
-functionDeclaration : FUNCTION IDENTIFIER stubParams block ;
-stubParams          : OPEN_PAREN (IDENTIFIER (COMMA IDENTIFIER)*)? CLOSE_PAREN ;
-expression
-    : expression DOT IDENTIFIER
-    | expression OPEN_PAREN (expression (COMMA expression)*)? CLOSE_PAREN
-    | expression (INCREMENT | DECREMENT)
-    | expression (MUL | DIV) expression
-    | expression (PLUS | MINUS) expression
-    | expression (LT | GT | LTE | GTE) expression
-    | <assoc=right> expression ASSIGN expression
-    | FUNCTION IDENTIFIER? stubParams block
-    | OPEN_PAREN expression CLOSE_PAREN
-    | IDENTIFIER
-    | INTEGER
-    | DOUBLE_STRING
-    ;
+import JSParser;
+testProgram : program ;
 '@
     Set-Content -LiteralPath (Join-Path $gen 'M3Probe.g4') -Value $probe -Encoding ASCII
-    $grammar = 'M3Probe.g4'; $parserClass = 'M3Probe'; $rule = 'testProgram'
+    $grammar = 'M3Probe.g4'; $parserClass = 'generated.M3Probe'; $rule = 'testProgram'
 } else {
-    foreach ($g in 'JSParser.g4', 'JSPrimary.g4', 'JSExpressions.g4', 'JSStatements.g4', 'JSFunctions.g4') {
-        Copy-Item -LiteralPath (Join-Path $src $g) -Destination $gen
-    }
-    $grammar = 'JSParser.g4'; $parserClass = 'JSParser'; $rule = 'program'
+    $grammar = 'JSParser.g4'; $parserClass = 'generated.JSParser'; $rule = 'program'
 }
 
 Push-Location $gen
 try {
-    & java -cp $toolCp org.antlr.v4.Tool -Werror -Xexact-output-dir -lib . -o . $grammar
+    & java -cp $toolCp org.antlr.v4.Tool -package generated -visitor -Werror -Xexact-output-dir -lib . -o . $grammar
     if ($LASTEXITCODE) { throw 'Parser generation failed' }
 } finally {
     Pop-Location

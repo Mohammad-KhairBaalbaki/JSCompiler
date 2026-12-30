@@ -1,4 +1,5 @@
-// Generated from src/JSParser.g4 by ANTLR 4.13.2
+// Generated from src/grammar/JSParser.g4 by ANTLR 4.13.2
+package generated;
 import org.antlr.v4.runtime.tree.AbstractParseTreeVisitor;
 
 /**

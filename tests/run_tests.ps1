@@ -17,10 +17,14 @@ $selectedSuites = if ($Part -eq 'all') { $suites.Keys } else { $Part }
 $repo = Split-Path -Parent $PSScriptRoot
 $tests = $PSScriptRoot
 $src = Join-Path $repo 'src'
+$grammarDir = Join-Path $src 'grammar'
+$bundledTool = Join-Path $repo 'lib\antlr-4.13.2-complete.jar'
 $runtime = Join-Path $repo 'lib\antlr4-runtime-4.13.2.jar'
 
 if ($env:ANTLR4_TOOL_JAR -and (Test-Path -LiteralPath $env:ANTLR4_TOOL_JAR -PathType Leaf)) {
     $toolClasspath = (Resolve-Path -LiteralPath $env:ANTLR4_TOOL_JAR).Path
+} elseif (Test-Path -LiteralPath $bundledTool -PathType Leaf) {
+    $toolClasspath = $bundledTool
 } else {
     $pluginJar = Get-ChildItem -Path (Join-Path $env:APPDATA 'JetBrains\*\plugins\intellij-plugin-v4\lib\antlr4-4.13.2.jar') -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -36,16 +40,16 @@ $classes = Join-Path $work 'classes'
 New-Item -ItemType Directory -Path $generated, $classes | Out-Null
 Write-Host "Build directory: $work"
 
-& java -cp $toolClasspath org.antlr.v4.Tool -Werror -Xexact-output-dir -o $generated (Join-Path $src 'JSLexer.g4')
+& java -cp $toolClasspath org.antlr.v4.Tool -package generated -Werror -Xexact-output-dir -o $generated (Join-Path $grammarDir 'JSLexer.g4')
 if ($LASTEXITCODE -ne 0) { throw 'Lexer generation failed.' }
 
 $parserGrammars = 'JSParser.g4', 'JSPrimary.g4', 'JSExpressions.g4', 'JSStatements.g4', 'JSFunctions.g4', 'JSClasses.g4', 'JSModules.g4'
 foreach ($grammar in $parserGrammars) {
-    Copy-Item -LiteralPath (Join-Path $src $grammar) -Destination $generated
+    Copy-Item -LiteralPath (Join-Path $grammarDir $grammar) -Destination $generated
 }
 Push-Location $generated
 try {
-    & java -cp $toolClasspath org.antlr.v4.Tool -Werror -Xexact-output-dir -lib . -o . JSParser.g4
+    & java -cp $toolClasspath org.antlr.v4.Tool -package generated -visitor -Werror -Xexact-output-dir -lib . -o . JSParser.g4
     if ($LASTEXITCODE -ne 0) { throw 'Parser generation failed.' }
 } finally {
     Pop-Location
@@ -53,7 +57,8 @@ try {
 
 $sources = @(Get-ChildItem -LiteralPath $generated -Filter '*.java' -File | ForEach-Object FullName)
 $sources += Join-Path $tests 'ParserTestRunner.java'
-$sources += Join-Path $src 'ParserMain.java'
+$sources += Join-Path $src 'app\Main.java'
+$sources += Join-Path $src 'app\ParserMain.java'
 & javac -encoding UTF-8 -cp $runtime -d $classes $sources
 if ($LASTEXITCODE -ne 0) { throw 'Java compilation failed.' }
 
@@ -64,7 +69,7 @@ $unreportedSuites = 0
 $exitCode = 0
 $summary = foreach ($suite in $selectedSuites) {
     Write-Host "`nRunning $suite tests"
-    $runnerArgs = @('JSParser', 'program', (Join-Path $tests $suites[$suite]))
+    $runnerArgs = @('generated.JSParser', 'program', (Join-Path $tests $suites[$suite]))
     if ($ShowTree) { $runnerArgs += '--tree' }
 
     $output = @()
@@ -111,7 +116,7 @@ if ($Part -in 'all', 'parser') {
         if (-not $inputs.ContainsKey($name)) { throw "Missing ParserMain case $name" }
         $label = "cases.js :: $name"
         [System.IO.File]::WriteAllText($fixture, $inputs[$name])
-        $output = (& java -cp $testClasspath ParserMain $fixture) -join "`n"
+        $output = (& java -cp $testClasspath app.ParserMain $fixture) -join "`n"
         $missing = @($cliCases[$name] | Where-Object { -not $output.Contains($_) })
         $printedSuccessForInvalidInput = $name -in 'syntax_error_position', 'illegal_character', 'trailing_token' -and
             $output.Contains('Parsing completed successfully!')
