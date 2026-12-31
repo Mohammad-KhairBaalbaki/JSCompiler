@@ -11,7 +11,7 @@ const text = `hi ${y} and ${d}!`, plain = `plain`;
 const obj = {y, a: 1, "s": 2, 3: 4, [ns]: 5, ...d};
 const lazy = import("n");
 
-export {y, w as renamed, z as default};
+export {y, w as renamed, z as last};
 export {q as r} from "other";
 export * from "m3";
 export * as everything from "m4";

@@ -146,7 +146,7 @@ Program
           exported: Identifier [renamed]
         ExportSpecifier
           local: Identifier [z]
-          exported: Identifier [default]
+          exported: Identifier [last]
     ExportNamedDeclaration
       specifiers:
         ExportSpecifier
