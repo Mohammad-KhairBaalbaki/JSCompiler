@@ -1,1 +1,156 @@
-﻿
+﻿Program
+  body:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test1]
+          init: MemberExpression [computed=false, optional=false]
+            object: Identifier [user]
+            property: Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test2]
+          init: MemberExpression [computed=true, optional=false]
+            object: Identifier [user]
+            property: Identifier [index]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test3]
+          init: MemberExpression [computed=false, optional=true]
+            object: Identifier [user]
+            property: Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test4]
+          init: MemberExpression [computed=true, optional=true]
+            object: Identifier [user]
+            property: Identifier [index]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test5]
+          init: MemberExpression [computed=false, optional=false]
+            object: MemberExpression [computed=true, optional=false]
+              object: MemberExpression [computed=false, optional=false]
+                object: Identifier [user]
+                property: Identifier [profile]
+              property: Literal [0]
+            property: Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test6]
+          init: CallExpression
+            callee: MemberExpression [computed=false, optional=false]
+              object: Identifier [user]
+              property: Identifier [getName]
+            arguments:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test7]
+          init: CallExpression
+            callee: MemberExpression [computed=false, optional=false]
+              object: Identifier [user]
+              property: Identifier [getName]
+            arguments:
+              Identifier [first]
+              Identifier [second]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test8]
+          init: NewExpression
+            callee: Identifier [Person]
+            arguments:
+              Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test9]
+          init: NewExpression
+            callee: Identifier [Person]
+            arguments:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test10]
+          init: NewExpression
+            callee: Identifier [Person]
+            arguments:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test11]
+          init: CallExpression
+            callee: Identifier [createUser]
+            arguments:
+              SpreadElement
+                argument: Identifier [values]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test12]
+          init: NewExpression
+            callee: Identifier [Person]
+            arguments:
+              SpreadElement
+                argument: Identifier [values]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test13]
+          init: NewExpression
+            callee: MemberExpression [computed=false, optional=false]
+              object: Identifier [user]
+              property: Identifier [Person]
+            arguments:
+              Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test14]
+          init: NewExpression
+            callee: MemberExpression [computed=true, optional=false]
+              object: Identifier [constructors]
+              property: Identifier [index]
+            arguments:
+              Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test15]
+          init: OptionalCallExpression
+            callee: Identifier [user]
+            arguments:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test16]
+          init: OptionalCallExpression
+            callee: Identifier [user]
+            arguments:
+              Identifier [name]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test17]
+          init: OptionalCallExpression
+            callee: MemberExpression [computed=false, optional=false]
+              object: Identifier [user]
+              property: Identifier [method]
+            arguments:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [test18]
+          init: OptionalCallExpression
+            callee: MemberExpression [computed=false, optional=false]
+              object: Identifier [user]
+              property: Identifier [method]
+            arguments:
+              Identifier [first]
+              Identifier [second]

@@ -14,6 +14,13 @@ import ast.expressions.SequenceExpression;
 import java.util.ArrayList;
 import java.util.List;
 import ast.expressions.YieldExpression;
+import ast.TodoNode;
+import ast.primary.Identifier;
+import ast.expressions.MemberExpression;
+import ast.expressions.CallExpression;
+import ast.expressions.NewExpression;
+import ast.expressions.SpreadElement;
+import ast.expressions.OptionalCallExpression;
 
 
 public class ExpressionBuilder extends PrimaryBuilder {
@@ -314,5 +321,134 @@ public class ExpressionBuilder extends PrimaryBuilder {
 
         return new YieldExpression(argument, delegate);
     }
+
+
+    @Override
+    public ASTNode visitMemberPrimaryNode(JSParser.MemberPrimaryNodeContext ctx) {
+        return visit(ctx.primary());
+    }
+
+    @Override
+    public ASTNode visitMemberAccessNode(JSParser.MemberAccessNodeContext ctx) {
+        ASTNode object = visit(ctx.memberExpression());
+
+        ASTNode property = new Identifier(
+                ctx.propertyName() != null
+                        ? ctx.propertyName().getText()
+                        : ctx.PRIVATE_IDENTIFIER().getText()
+        );
+
+        return new MemberExpression(object, property, false, false);
+    }
+
+    @Override
+    public ASTNode visitComputedMemberExpressionNode(
+            JSParser.ComputedMemberExpressionNodeContext ctx) {
+
+        ASTNode object = visit(ctx.memberExpression());
+        ASTNode property = visit(ctx.expression());
+
+        return new MemberExpression(object, property, true, false);
+    }
+
+    @Override
+    public ASTNode visitOptionalMemberExpressionNode(
+            JSParser.OptionalMemberExpressionNodeContext ctx) {
+
+        ASTNode object = visit(ctx.memberExpression());
+
+        // Optional call: object?.(...)
+        if (ctx.arguments() != null) {
+            List<ASTNode> arguments = buildArguments(ctx.arguments());
+
+            return new OptionalCallExpression(object, arguments);
+        }
+
+        // Optional property access: object?.property
+        if (ctx.propertyName() != null) {
+            ASTNode property = new Identifier(ctx.propertyName().getText());
+
+            return new MemberExpression(object, property, false, true);
+        }
+
+        // Optional computed access: object?.[expression]
+        if (ctx.OPEN_BRACKET() != null) {
+            ASTNode property = visit(ctx.expression());
+
+            return new MemberExpression(object, property, true, true);
+        }
+
+        return new TodoNode("OptionalMemberExpression");
+    }
+
+    private List<ASTNode> buildArguments(JSParser.ArgumentsContext ctx) {
+        List<ASTNode> arguments = new ArrayList<>();
+
+        for (JSParser.ArgumentContext argument : ctx.argument()) {
+            ASTNode value = visit(argument.assignmentExpression());
+
+            if (argument.ELLIPSIS() != null) {
+                value = new SpreadElement(value);
+            }
+
+            arguments.add(value);
+        }
+
+        return arguments;
+    }
+
+    @Override
+    public ASTNode visitCallExpressionNode(JSParser.CallExpressionNodeContext ctx) {
+        ASTNode callee = visit(ctx.memberExpression());
+        List<ASTNode> arguments = buildArguments(ctx.arguments());
+
+        return new CallExpression(callee, arguments);
+    }
+
+    @Override
+    public ASTNode visitNewExpressionNode(
+            JSParser.NewExpressionNodeContext ctx) {
+
+        ASTNode callee = visit(ctx.newExpressionTarget());
+
+        List<ASTNode> arguments = ctx.arguments() == null
+                ? new ArrayList<>()
+                : buildArguments(ctx.arguments());
+
+        return new NewExpression(callee, arguments);
+    }
+
+    @Override
+    public ASTNode visitNewTargetPrimaryNode(
+            JSParser.NewTargetPrimaryNodeContext ctx) {
+        return visit(ctx.primary());
+    }
+
+    @Override
+    public ASTNode visitNewTargetMemberNode(
+            JSParser.NewTargetMemberNodeContext ctx) {
+
+        ASTNode object = visit(ctx.newExpressionTarget());
+
+        ASTNode property = new Identifier(
+                ctx.propertyName() != null
+                        ? ctx.propertyName().getText()
+                        : ctx.PRIVATE_IDENTIFIER().getText()
+        );
+
+        return new MemberExpression(object, property, false, false);
+    }
+
+    @Override
+    public ASTNode visitNewTargetComputedNode(
+            JSParser.NewTargetComputedNodeContext ctx) {
+
+        ASTNode object = visit(ctx.newExpressionTarget());
+        ASTNode property = visit(ctx.expression());
+
+        return new MemberExpression(object, property, true, false);
+    }
+
+
 
 }

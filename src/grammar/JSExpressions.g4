@@ -3,7 +3,7 @@ parser grammar JSExpressions;
 // Member Access And Indexing (user.profile[0].name.toUpperCase())
 memberExpression
     : primary                                                  # MemberPrimaryNode
-    | NEW memberExpression arguments?                          # NewExpressionNode
+    | NEW newExpressionTarget arguments?                       # NewExpressionNode
     | memberExpression DOT (propertyName | PRIVATE_IDENTIFIER) # MemberAccessNode
     | memberExpression OPTIONAL_CHAIN (propertyName | OPEN_BRACKET expression CLOSE_BRACKET | arguments)
                                                                # OptionalMemberExpressionNode
@@ -12,6 +12,13 @@ memberExpression
     | memberExpression arguments                               # CallExpressionNode
     ;
 
+newExpressionTarget
+    : primary                                                  # NewTargetPrimaryNode
+    | newExpressionTarget DOT (propertyName | PRIVATE_IDENTIFIER)
+                                                               # NewTargetMemberNode
+    | newExpressionTarget OPEN_BRACKET expression CLOSE_BRACKET
+                                                               # NewTargetComputedNode
+    ;
 
 //Update operators (++x , x++)
 updateExpression
