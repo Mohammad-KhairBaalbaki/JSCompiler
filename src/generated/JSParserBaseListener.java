@@ -869,73 +869,73 @@ public class JSParserBaseListener implements JSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterParameters(JSParser.ParametersContext ctx) { }
+	@Override public void enterParametersNode(JSParser.ParametersNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitParameters(JSParser.ParametersContext ctx) { }
+	@Override public void exitParametersNode(JSParser.ParametersNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterParameter(JSParser.ParameterContext ctx) { }
+	@Override public void enterParamNode(JSParser.ParamNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitParameter(JSParser.ParameterContext ctx) { }
+	@Override public void exitParamNode(JSParser.ParamNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterRestParameter(JSParser.RestParameterContext ctx) { }
+	@Override public void enterRestParamNode(JSParser.RestParamNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitRestParameter(JSParser.RestParameterContext ctx) { }
+	@Override public void exitRestParamNode(JSParser.RestParamNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterFunctionDeclaration(JSParser.FunctionDeclarationContext ctx) { }
+	@Override public void enterFuncDeclNode(JSParser.FuncDeclNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx) { }
+	@Override public void exitFuncDeclNode(JSParser.FuncDeclNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterFunctionExpression(JSParser.FunctionExpressionContext ctx) { }
+	@Override public void enterFuncExprNode(JSParser.FuncExprNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitFunctionExpression(JSParser.FunctionExpressionContext ctx) { }
+	@Override public void exitFuncExprNode(JSParser.FuncExprNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterArrowFunction(JSParser.ArrowFunctionContext ctx) { }
+	@Override public void enterArrowFuncNode(JSParser.ArrowFuncNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitArrowFunction(JSParser.ArrowFunctionContext ctx) { }
+	@Override public void exitArrowFuncNode(JSParser.ArrowFuncNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

@@ -515,42 +515,42 @@ public class JSParserBaseVisitor<T> extends AbstractParseTreeVisitor<T> implemen
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitParameters(JSParser.ParametersContext ctx) { return visitChildren(ctx); }
+	@Override public T visitParametersNode(JSParser.ParametersNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitParameter(JSParser.ParameterContext ctx) { return visitChildren(ctx); }
+	@Override public T visitParamNode(JSParser.ParamNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitRestParameter(JSParser.RestParameterContext ctx) { return visitChildren(ctx); }
+	@Override public T visitRestParamNode(JSParser.RestParamNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx) { return visitChildren(ctx); }
+	@Override public T visitFuncDeclNode(JSParser.FuncDeclNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitFunctionExpression(JSParser.FunctionExpressionContext ctx) { return visitChildren(ctx); }
+	@Override public T visitFuncExprNode(JSParser.FuncExprNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitArrowFunction(JSParser.ArrowFunctionContext ctx) { return visitChildren(ctx); }
+	@Override public T visitArrowFuncNode(JSParser.ArrowFuncNodeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *

@@ -6570,6 +6570,18 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ParametersContext extends ParserRuleContext {
+		public ParametersContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_parameters; }
+	 
+		public ParametersContext() { }
+		public void copyFrom(ParametersContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ParametersNodeContext extends ParametersContext {
 		public TerminalNode OPEN_PAREN() { return getToken(JSParser.OPEN_PAREN, 0); }
 		public TerminalNode CLOSE_PAREN() { return getToken(JSParser.CLOSE_PAREN, 0); }
 		public List<ParameterContext> parameter() {
@@ -6585,21 +6597,18 @@ public class JSParser extends Parser {
 		public TerminalNode COMMA(int i) {
 			return getToken(JSParser.COMMA, i);
 		}
-		public ParametersContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_parameters; }
+		public ParametersNodeContext(ParametersContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterParameters(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterParametersNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitParameters(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitParametersNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitParameters(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitParametersNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -6609,6 +6618,7 @@ public class JSParser extends Parser {
 		enterRule(_localctx, 132, RULE_parameters);
 		try {
 			int _alt;
+			_localctx = new ParametersNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(851);
@@ -6693,6 +6703,18 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ParameterContext extends ParserRuleContext {
+		public ParameterContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_parameter; }
+	 
+		public ParameterContext() { }
+		public void copyFrom(ParameterContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ParamNodeContext extends ParameterContext {
 		public BindingTargetContext bindingTarget() {
 			return getRuleContext(BindingTargetContext.class,0);
 		}
@@ -6700,21 +6722,18 @@ public class JSParser extends Parser {
 		public AssignmentExpressionContext assignmentExpression() {
 			return getRuleContext(AssignmentExpressionContext.class,0);
 		}
-		public ParameterContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_parameter; }
+		public ParamNodeContext(ParameterContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterParameter(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterParamNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitParameter(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitParamNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitParameter(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitParamNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -6724,6 +6743,7 @@ public class JSParser extends Parser {
 		enterRule(_localctx, 134, RULE_parameter);
 		int _la;
 		try {
+			_localctx = new ParamNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(870);
@@ -6755,25 +6775,34 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class RestParameterContext extends ParserRuleContext {
-		public TerminalNode ELLIPSIS() { return getToken(JSParser.ELLIPSIS, 0); }
-		public BindingTargetContext bindingTarget() {
-			return getRuleContext(BindingTargetContext.class,0);
-		}
 		public RestParameterContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_restParameter; }
+	 
+		public RestParameterContext() { }
+		public void copyFrom(RestParameterContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class RestParamNodeContext extends RestParameterContext {
+		public TerminalNode ELLIPSIS() { return getToken(JSParser.ELLIPSIS, 0); }
+		public BindingTargetContext bindingTarget() {
+			return getRuleContext(BindingTargetContext.class,0);
+		}
+		public RestParamNodeContext(RestParameterContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterRestParameter(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterRestParamNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitRestParameter(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitRestParamNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitRestParameter(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitRestParamNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -6782,6 +6811,7 @@ public class JSParser extends Parser {
 		RestParameterContext _localctx = new RestParameterContext(_ctx, getState());
 		enterRule(_localctx, 136, RULE_restParameter);
 		try {
+			_localctx = new RestParamNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(875);
@@ -6803,6 +6833,18 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionDeclarationContext extends ParserRuleContext {
+		public FunctionDeclarationContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_functionDeclaration; }
+	 
+		public FunctionDeclarationContext() { }
+		public void copyFrom(FunctionDeclarationContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class FuncDeclNodeContext extends FunctionDeclarationContext {
 		public TerminalNode FUNCTION() { return getToken(JSParser.FUNCTION, 0); }
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
@@ -6815,21 +6857,18 @@ public class JSParser extends Parser {
 		}
 		public TerminalNode ASYNC() { return getToken(JSParser.ASYNC, 0); }
 		public TerminalNode MUL() { return getToken(JSParser.MUL, 0); }
-		public FunctionDeclarationContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_functionDeclaration; }
+		public FuncDeclNodeContext(FunctionDeclarationContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterFunctionDeclaration(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterFuncDeclNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitFunctionDeclaration(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitFuncDeclNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitFunctionDeclaration(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitFuncDeclNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -6839,6 +6878,7 @@ public class JSParser extends Parser {
 		enterRule(_localctx, 138, RULE_functionDeclaration);
 		int _la;
 		try {
+			_localctx = new FuncDeclNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(880);
@@ -6886,6 +6926,18 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class FunctionExpressionContext extends ParserRuleContext {
+		public FunctionExpressionContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_functionExpression; }
+	 
+		public FunctionExpressionContext() { }
+		public void copyFrom(FunctionExpressionContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class FuncExprNodeContext extends FunctionExpressionContext {
 		public TerminalNode FUNCTION() { return getToken(JSParser.FUNCTION, 0); }
 		public ParametersContext parameters() {
 			return getRuleContext(ParametersContext.class,0);
@@ -6898,21 +6950,18 @@ public class JSParser extends Parser {
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
 		}
-		public FunctionExpressionContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_functionExpression; }
+		public FuncExprNodeContext(FunctionExpressionContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterFunctionExpression(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterFuncExprNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitFunctionExpression(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitFuncExprNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitFunctionExpression(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitFuncExprNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -6922,6 +6971,7 @@ public class JSParser extends Parser {
 		enterRule(_localctx, 140, RULE_functionExpression);
 		int _la;
 		try {
+			_localctx = new FuncExprNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(892);
@@ -6977,6 +7027,18 @@ public class JSParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ArrowFunctionContext extends ParserRuleContext {
+		public ArrowFunctionContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_arrowFunction; }
+	 
+		public ArrowFunctionContext() { }
+		public void copyFrom(ArrowFunctionContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ArrowFuncNodeContext extends ArrowFunctionContext {
 		public TerminalNode ARROW() { return getToken(JSParser.ARROW, 0); }
 		public IdentifierContext identifier() {
 			return getRuleContext(IdentifierContext.class,0);
@@ -6991,21 +7053,18 @@ public class JSParser extends Parser {
 			return getRuleContext(AssignmentExpressionContext.class,0);
 		}
 		public TerminalNode ASYNC() { return getToken(JSParser.ASYNC, 0); }
-		public ArrowFunctionContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_arrowFunction; }
+		public ArrowFuncNodeContext(ArrowFunctionContext ctx) { copyFrom(ctx); }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterArrowFunction(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).enterArrowFuncNode(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitArrowFunction(this);
+			if ( listener instanceof JSParserListener ) ((JSParserListener)listener).exitArrowFuncNode(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitArrowFunction(this);
+			if ( visitor instanceof JSParserVisitor ) return ((JSParserVisitor<? extends T>)visitor).visitArrowFuncNode(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -7014,6 +7073,7 @@ public class JSParser extends Parser {
 		ArrowFunctionContext _localctx = new ArrowFunctionContext(_ctx, getState());
 		enterRule(_localctx, 142, RULE_arrowFunction);
 		try {
+			_localctx = new ArrowFuncNodeContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(906);

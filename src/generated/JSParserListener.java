@@ -744,65 +744,77 @@ public interface JSParserListener extends ParseTreeListener {
 	 */
 	void exitIterationTarget(JSParser.IterationTargetContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#parameters}.
+	 * Enter a parse tree produced by the {@code ParametersNode}
+	 * labeled alternative in {@link JSParser#parameters}.
 	 * @param ctx the parse tree
 	 */
-	void enterParameters(JSParser.ParametersContext ctx);
+	void enterParametersNode(JSParser.ParametersNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#parameters}.
+	 * Exit a parse tree produced by the {@code ParametersNode}
+	 * labeled alternative in {@link JSParser#parameters}.
 	 * @param ctx the parse tree
 	 */
-	void exitParameters(JSParser.ParametersContext ctx);
+	void exitParametersNode(JSParser.ParametersNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#parameter}.
+	 * Enter a parse tree produced by the {@code ParamNode}
+	 * labeled alternative in {@link JSParser#parameter}.
 	 * @param ctx the parse tree
 	 */
-	void enterParameter(JSParser.ParameterContext ctx);
+	void enterParamNode(JSParser.ParamNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#parameter}.
+	 * Exit a parse tree produced by the {@code ParamNode}
+	 * labeled alternative in {@link JSParser#parameter}.
 	 * @param ctx the parse tree
 	 */
-	void exitParameter(JSParser.ParameterContext ctx);
+	void exitParamNode(JSParser.ParamNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#restParameter}.
+	 * Enter a parse tree produced by the {@code RestParamNode}
+	 * labeled alternative in {@link JSParser#restParameter}.
 	 * @param ctx the parse tree
 	 */
-	void enterRestParameter(JSParser.RestParameterContext ctx);
+	void enterRestParamNode(JSParser.RestParamNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#restParameter}.
+	 * Exit a parse tree produced by the {@code RestParamNode}
+	 * labeled alternative in {@link JSParser#restParameter}.
 	 * @param ctx the parse tree
 	 */
-	void exitRestParameter(JSParser.RestParameterContext ctx);
+	void exitRestParamNode(JSParser.RestParamNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#functionDeclaration}.
+	 * Enter a parse tree produced by the {@code FuncDeclNode}
+	 * labeled alternative in {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void enterFunctionDeclaration(JSParser.FunctionDeclarationContext ctx);
+	void enterFuncDeclNode(JSParser.FuncDeclNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#functionDeclaration}.
+	 * Exit a parse tree produced by the {@code FuncDeclNode}
+	 * labeled alternative in {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void exitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx);
+	void exitFuncDeclNode(JSParser.FuncDeclNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#functionExpression}.
+	 * Enter a parse tree produced by the {@code FuncExprNode}
+	 * labeled alternative in {@link JSParser#functionExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterFunctionExpression(JSParser.FunctionExpressionContext ctx);
+	void enterFuncExprNode(JSParser.FuncExprNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#functionExpression}.
+	 * Exit a parse tree produced by the {@code FuncExprNode}
+	 * labeled alternative in {@link JSParser#functionExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitFunctionExpression(JSParser.FunctionExpressionContext ctx);
+	void exitFuncExprNode(JSParser.FuncExprNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#arrowFunction}.
+	 * Enter a parse tree produced by the {@code ArrowFuncNode}
+	 * labeled alternative in {@link JSParser#arrowFunction}.
 	 * @param ctx the parse tree
 	 */
-	void enterArrowFunction(JSParser.ArrowFunctionContext ctx);
+	void enterArrowFuncNode(JSParser.ArrowFuncNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#arrowFunction}.
+	 * Exit a parse tree produced by the {@code ArrowFuncNode}
+	 * labeled alternative in {@link JSParser#arrowFunction}.
 	 * @param ctx the parse tree
 	 */
-	void exitArrowFunction(JSParser.ArrowFunctionContext ctx);
+	void exitArrowFuncNode(JSParser.ArrowFuncNodeContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JSParser#classDeclaration}.
 	 * @param ctx the parse tree

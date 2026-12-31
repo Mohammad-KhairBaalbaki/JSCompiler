@@ -450,41 +450,47 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitIterationTarget(JSParser.IterationTargetContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#parameters}.
+	 * Visit a parse tree produced by the {@code ParametersNode}
+	 * labeled alternative in {@link JSParser#parameters}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitParameters(JSParser.ParametersContext ctx);
+	T visitParametersNode(JSParser.ParametersNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#parameter}.
+	 * Visit a parse tree produced by the {@code ParamNode}
+	 * labeled alternative in {@link JSParser#parameter}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitParameter(JSParser.ParameterContext ctx);
+	T visitParamNode(JSParser.ParamNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#restParameter}.
+	 * Visit a parse tree produced by the {@code RestParamNode}
+	 * labeled alternative in {@link JSParser#restParameter}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitRestParameter(JSParser.RestParameterContext ctx);
+	T visitRestParamNode(JSParser.RestParamNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#functionDeclaration}.
+	 * Visit a parse tree produced by the {@code FuncDeclNode}
+	 * labeled alternative in {@link JSParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitFunctionDeclaration(JSParser.FunctionDeclarationContext ctx);
+	T visitFuncDeclNode(JSParser.FuncDeclNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#functionExpression}.
+	 * Visit a parse tree produced by the {@code FuncExprNode}
+	 * labeled alternative in {@link JSParser#functionExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitFunctionExpression(JSParser.FunctionExpressionContext ctx);
+	T visitFuncExprNode(JSParser.FuncExprNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#arrowFunction}.
+	 * Visit a parse tree produced by the {@code ArrowFuncNode}
+	 * labeled alternative in {@link JSParser#arrowFunction}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitArrowFunction(JSParser.ArrowFunctionContext ctx);
+	T visitArrowFuncNode(JSParser.ArrowFuncNodeContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#classDeclaration}.
 	 * @param ctx the parse tree
