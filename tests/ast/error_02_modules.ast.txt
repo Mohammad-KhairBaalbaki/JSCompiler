@@ -1,0 +1,4 @@
+Parser error at 1:13 extraneous input '}' expecting {'async', 'static', 'from', 'as', 'of', IDENTIFIER}
+Parser error at 1:20 mismatched input '"m"' expecting {'}', ','}
+
+Parsing failed!

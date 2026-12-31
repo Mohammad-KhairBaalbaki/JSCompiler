@@ -102,7 +102,7 @@ public class ASTBuilder extends ModuleBuilder {
 
     @Override
     public ASTNode visitKeyedBindingPropertyNode(JSParser.KeyedBindingPropertyNodeContext ctx) {
-        boolean computed = ctx.propertyKey().OPEN_BRACKET() != null;
+        boolean computed = ctx.propertyKey() instanceof JSParser.ComputedPropertyKeyNodeContext;
         return new Property(visit(ctx.propertyKey()), visit(ctx.bindingElement()), computed, false);
     }
 

@@ -1,0 +1,169 @@
+Program
+  body:
+    ImportDeclaration
+      specifiers:
+        ImportDefaultSpecifier
+          local: Identifier [d]
+        ImportSpecifier
+          imported: Identifier [x]
+          local: Identifier [y]
+      source: Literal ["m"]
+    ImportDeclaration
+      specifiers:
+      source: Literal ["side"]
+    ImportDeclaration
+      specifiers:
+        ImportNamespaceSpecifier
+          local: Identifier [ns]
+      source: Literal ['all']
+    ImportDeclaration
+      specifiers:
+        ImportSpecifier
+          imported: Identifier [z]
+          local: Identifier [z]
+        ImportSpecifier
+          imported: Identifier [default]
+          local: Identifier [w]
+      source: Literal ["m2"]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [a]
+          init: ArrayExpression
+            elements:
+              Literal [1]
+              null
+              SpreadElement
+                argument: Identifier [xs]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [holes]
+          init: ArrayExpression
+            elements:
+              Literal [1]
+              null
+              Literal [3]
+        VariableDeclarator
+          id: Identifier [trailing]
+          init: ArrayExpression
+            elements:
+              Literal [1]
+        VariableDeclarator
+          id: Identifier [withNull]
+          init: ArrayExpression
+            elements:
+              Literal [1]
+              Literal [null]
+              Literal [3]
+        VariableDeclarator
+          id: Identifier [empty]
+          init: ArrayExpression
+            elements:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [nums]
+          init: ArrayExpression
+            elements:
+              Literal [42]
+              Literal [3.14]
+              Literal [.5]
+              Literal [1e3]
+              Literal [0xFF]
+              Literal [0o17]
+              Literal [0b101]
+              Literal [10n]
+              Literal [1_000]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [values]
+          init: ArrayExpression
+            elements:
+              Literal ["a"]
+              Literal ['b']
+              Literal [true]
+              Literal [false]
+              Literal [null]
+              Literal [/ab+c/gi]
+              ThisExpression
+              Identifier [y]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [text]
+          init: TemplateLiteral
+            quasis:
+              TemplateElement [raw=hi , tail=false]
+              TemplateElement [raw= and , tail=false]
+              TemplateElement [raw=!, tail=true]
+            expressions:
+              Identifier [y]
+              Identifier [d]
+        VariableDeclarator
+          id: Identifier [plain]
+          init: TemplateLiteral
+            quasis:
+              TemplateElement [raw=plain, tail=true]
+            expressions:
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [obj]
+          init: ObjectExpression
+            properties:
+              Property [computed=false, shorthand=true]
+                key: Identifier [y]
+                value: Identifier [y]
+              Property [computed=false, shorthand=false]
+                key: Identifier [a]
+                value: Literal [1]
+              Property [computed=false, shorthand=false]
+                key: Literal ["s"]
+                value: Literal [2]
+              Property [computed=false, shorthand=false]
+                key: Literal [3]
+                value: Literal [4]
+              Property [computed=true, shorthand=false]
+                key: Identifier [ns]
+                value: Literal [5]
+              SpreadElement
+                argument: Identifier [d]
+    VariableDeclaration [const]
+      declarations:
+        VariableDeclarator
+          id: Identifier [lazy]
+          init: ImportExpression
+            source: Literal ["n"]
+    ExportNamedDeclaration
+      specifiers:
+        ExportSpecifier
+          local: Identifier [y]
+          exported: Identifier [y]
+        ExportSpecifier
+          local: Identifier [w]
+          exported: Identifier [renamed]
+        ExportSpecifier
+          local: Identifier [z]
+          exported: Identifier [default]
+    ExportNamedDeclaration
+      specifiers:
+        ExportSpecifier
+          local: Identifier [q]
+          exported: Identifier [r]
+      source: Literal ["other"]
+    ExportAllDeclaration
+      source: Literal ["m3"]
+    ExportAllDeclaration
+      exported: Identifier [everything]
+      source: Literal ["m4"]
+    ExportNamedDeclaration
+      declaration: VariableDeclaration [const]
+        declarations:
+          VariableDeclarator
+            id: Identifier [exported]
+            init: Literal [1]
+      specifiers:
+    ExportDefaultDeclaration
+      declaration: Identifier [y]
