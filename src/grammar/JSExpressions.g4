@@ -2,105 +2,108 @@ parser grammar JSExpressions;
 
 // Member Access And Indexing (user.profile[0].name.toUpperCase())
 memberExpression
-    : primary
-    | NEW memberExpression arguments?
-    | memberExpression DOT (propertyName | PRIVATE_IDENTIFIER)
+    : primary                                                  # MemberPrimaryNode
+    | NEW memberExpression arguments?                          # NewExpressionNode
+    | memberExpression DOT (propertyName | PRIVATE_IDENTIFIER) # MemberAccessNode
     | memberExpression OPTIONAL_CHAIN (propertyName | OPEN_BRACKET expression CLOSE_BRACKET | arguments)
-    | memberExpression templateLiteral
-    | memberExpression OPEN_BRACKET expression CLOSE_BRACKET
-    | memberExpression arguments
+                                                               # OptionalMemberExpressionNode
+    | memberExpression templateLiteral                         # TaggedTemplateNode
+    | memberExpression OPEN_BRACKET expression CLOSE_BRACKET   # ComputedMemberExpressionNode
+    | memberExpression arguments                               # CallExpressionNode
     ;
 
 
 //Update operators (++x , x++)
 updateExpression
-    : memberExpression
-    | (INCREMENT | DECREMENT) updateTarget
-    | updateTarget {!lineBreak()}? (INCREMENT | DECREMENT)
+    : memberExpression                                      # UpdatePassNode
+    | (INCREMENT | DECREMENT) updateTarget                  # PrefixUpdateNode
+    | updateTarget {!lineBreak()}? (INCREMENT | DECREMENT)  # PostfixUpdateNode
     ;
 
 // Unary operators (!x, -x, +x, ~x, typeOf x, void x, delete x.name)
 unaryExpression
     : updateExpression
-    | (DELETE | VOID | TYPEOF | PLUS | MINUS | BIT_NOT | LOGICAL_NOT) unaryExpression
+        # UnaryPassNode
+    | op=(DELETE | VOID | TYPEOF | PLUS | MINUS | BIT_NOT | LOGICAL_NOT) unaryExpression
+        # UnaryOperatorNode
     | awaitExpression
+        # AwaitPassNode
     ;
 
 // Exponentiation (x ** y)
 exponentiationExpression
-    : unaryExpression
-    | updateExpression POW exponentiationExpression
+    : unaryExpression                                 # ExponentiationPassNode
+    | updateExpression POW exponentiationExpression   # ExponentiationNode
     ;
 
 // Multiplicative operators (*, /, %)
 multiplicativeExpression
-    : multiplicativeExpression (MUL | DIV | MOD) exponentiationExpression
-    | exponentiationExpression
+    : multiplicativeExpression op=(MUL | DIV | MOD) exponentiationExpression # MultiplicativeNode
+    | exponentiationExpression # MultiplicativePassNode
     ;
 
 // Additive operators (+, -)
 additiveExpression
-    : additiveExpression (PLUS | MINUS) multiplicativeExpression
-    | multiplicativeExpression
+    : additiveExpression op=(PLUS | MINUS) multiplicativeExpression  #AddNode
+    | multiplicativeExpression                                       #AddPassNode
     ;
 
 // Shift operators (>>, <<, >>>)
 shiftExpression
-    : shiftExpression (LEFT_SHIFT | RIGHT_SHIFT | URSHIFT) additiveExpression
-    | additiveExpression
+    : shiftExpression op=(LEFT_SHIFT | RIGHT_SHIFT | URSHIFT) additiveExpression # ShiftNode
+    | additiveExpression # ShiftPassNode
     ;
 
 // Relational operators (>, <, <=, >=, , )
 relationalExpression
-    : relationalExpression (LT | GT | LTE | GTE | IN | INSTANCEOF) shiftExpression
-    | shiftExpression
+    : relationalExpression op=(LT | GT | LTE | GTE | IN | INSTANCEOF) shiftExpression # RelationalNode
+    | shiftExpression # RelationalPassNode
     ;
 
 // Equality experssion (==, !=, ===, !==)
 equalityExpression
-    : equalityExpression (EQ | NEQ | STRICT_EQ | STRICT_NEQ) relationalExpression
-    | relationalExpression
+    : equalityExpression op=(EQ | NEQ | STRICT_EQ | STRICT_NEQ) relationalExpression # EqualityNode
+    | relationalExpression # EqualityPassNode
     ;
 
 // Bitwise AND (&)
 bitwiseANDExpression
-    : bitwiseANDExpression BIT_AND equalityExpression
-    | equalityExpression
+    : bitwiseANDExpression op=BIT_AND equalityExpression # BitwiseAndNode
+    | equalityExpression # BitwiseAndPassNode
     ;
 
 // Bitwise XOR (^)
 bitwiseXORExpression
-    : bitwiseXORExpression BIT_XOR bitwiseANDExpression
-    | bitwiseANDExpression
+    : bitwiseXORExpression op=BIT_XOR bitwiseANDExpression # BitwiseXorNode
+    | bitwiseANDExpression # BitwiseXorPassNode
     ;
 
 // Bitwise OR (|)
 bitwiseORExpression
-    : bitwiseORExpression BIT_OR bitwiseXORExpression
-    | bitwiseXORExpression
+    : bitwiseORExpression op=BIT_OR bitwiseXORExpression # BitwiseOrNode
+    | bitwiseXORExpression # BitwiseOrPassNode
     ;
 
 // Logical AND (&&)
 logicalANDExpression
-    : logicalANDExpression LOGICAL_AND bitwiseORExpression
-    | bitwiseORExpression
+    : logicalANDExpression op=LOGICAL_AND bitwiseORExpression # LogicalAndNode
+    | bitwiseORExpression                                  # LogicalAndPassNode
     ;
 
 // logical OR (||)
 logicalORExpression
-    : logicalORExpression LOGICAL_OR logicalANDExpression
-    | logicalANDExpression
+    : logicalORExpression op=LOGICAL_OR logicalANDExpression # LogicalOrNode
+    | logicalANDExpression                                  # LogicalOrPassNode
     ;
 
 // Nullish Coalescing (??)
 coalesceExpression
-    : bitwiseORExpression (NULLISH bitwiseORExpression)+
+    : bitwiseORExpression (NULLISH bitwiseORExpression)+ # CoalesceNode
     ;
-
 // Short Circuit Expressions
 shortCircuitExpression
-    : coalesceExpression
-    | logicalORExpression
+    : coalesceExpression  # CoalesceShortCircuitPassNode
+    | logicalORExpression # LogicalOrShortCircuitPassNode
     ;
 
 
@@ -115,11 +118,28 @@ assignmentTarget
     | OPEN_PAREN assignmentTarget CLOSE_PAREN
     | memberExpression (DOT (propertyName | PRIVATE_IDENTIFIER) | OPEN_BRACKET expression CLOSE_BRACKET)
       {
-          for (MemberExpressionContext base = $ctx.memberExpression(); base != null; base = base.memberExpression()) {
-              if (base.OPTIONAL_CHAIN() != null) {
-                  notifyErrorListeners(base.start, "Invalid optional chain assignment", null);
+          ParserRuleContext base = $ctx.memberExpression();
+
+          while (base != null) {
+              if (base.getToken(OPTIONAL_CHAIN, 0) != null) {
+                  notifyErrorListeners(
+                      base.getStart(),
+                      "Invalid optional chain assignment",
+                      null
+                  );
                   break;
               }
+
+              ParserRuleContext nestedBase = null;
+
+              for (int i = 0; i < base.getChildCount(); i++) {
+                  if (base.getChild(i) instanceof MemberExpressionContext) {
+                      nestedBase = (MemberExpressionContext) base.getChild(i);
+                      break;
+                  }
+              }
+
+              base = nestedBase;
           }
       }
     ;
@@ -133,16 +153,16 @@ updateTarget
 //(condition ? expressionIfTrue : expressionIfFalse)
 conditionalExpression
     : shortCircuitExpression
-      (QUESTION assignmentExpression COLON assignmentExpression)?
+      (QUESTION assignmentExpression COLON assignmentExpression)?  # ConditionalNode
     ;
 
 // assignment
 assignmentExpression
-    : arrowFunction
-    | assignmentTarget assignmentOperator assignmentExpression
-    | bindingPattern ASSIGN assignmentExpression
-    | conditionalExpression
-    | yieldExpression
+    : arrowFunction                                              # ArrowFunctionPassNode
+    | assignmentTarget assignmentOperator assignmentExpression   # AssignmentNode
+    | bindingPattern ASSIGN assignmentExpression                 # DestructuringAssignmentNode
+    | conditionalExpression                                      # ConditionalPassNode
+    | yieldExpression                                            # YieldPassNode
     ;
 
 //(=, +=,-=, *=, /=, %=, ..........)
