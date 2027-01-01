@@ -318,137 +318,320 @@ public interface JSParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpression(JSParser.ExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#statement}.
+	 * Visit a parse tree produced by the {@code BlockPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitStatement(JSParser.StatementContext ctx);
+	T visitBlockPassNode(JSParser.BlockPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#block}.
+	 * Visit a parse tree produced by the {@code VariableStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBlock(JSParser.BlockContext ctx);
+	T visitVariableStatementNode(JSParser.VariableStatementNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#statementEnd}.
+	 * Visit a parse tree produced by the {@code ClassDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitStatementEnd(JSParser.StatementEndContext ctx);
+	T visitClassDeclarationPassNode(JSParser.ClassDeclarationPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#emptyStatement}.
+	 * Visit a parse tree produced by the {@code LabeledStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitEmptyStatement(JSParser.EmptyStatementContext ctx);
+	T visitLabeledStatementPassNode(JSParser.LabeledStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#expressionStatement}.
+	 * Visit a parse tree produced by the {@code ThrowStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitExpressionStatement(JSParser.ExpressionStatementContext ctx);
+	T visitThrowStatementNode(JSParser.ThrowStatementNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#ifStatement}.
+	 * Visit a parse tree produced by the {@code DebuggerStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitIfStatement(JSParser.IfStatementContext ctx);
+	T visitDebuggerStatementNode(JSParser.DebuggerStatementNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#switchStatement}.
+	 * Visit a parse tree produced by the {@code ForEachStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitSwitchStatement(JSParser.SwitchStatementContext ctx);
+	T visitForEachStatementPassNode(JSParser.ForEachStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#caseClause}.
+	 * Visit a parse tree produced by the {@code FunctionDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitCaseClause(JSParser.CaseClauseContext ctx);
+	T visitFunctionDeclarationPassNode(JSParser.FunctionDeclarationPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#defaultClause}.
+	 * Visit a parse tree produced by the {@code IfStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitDefaultClause(JSParser.DefaultClauseContext ctx);
+	T visitIfStatementPassNode(JSParser.IfStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#tryStatement}.
+	 * Visit a parse tree produced by the {@code SwitchStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitTryStatement(JSParser.TryStatementContext ctx);
+	T visitSwitchStatementPassNode(JSParser.SwitchStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#catchClause}.
+	 * Visit a parse tree produced by the {@code TryStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitCatchClause(JSParser.CatchClauseContext ctx);
+	T visitTryStatementPassNode(JSParser.TryStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#finallyClause}.
+	 * Visit a parse tree produced by the {@code ForStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitFinallyClause(JSParser.FinallyClauseContext ctx);
+	T visitForStatementPassNode(JSParser.ForStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#forStatement}.
+	 * Visit a parse tree produced by the {@code WhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitForStatement(JSParser.ForStatementContext ctx);
+	T visitWhileStatementPassNode(JSParser.WhileStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#forInit}.
+	 * Visit a parse tree produced by the {@code DoWhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitForInit(JSParser.ForInitContext ctx);
+	T visitDoWhileStatementPassNode(JSParser.DoWhileStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#whileStatement}.
+	 * Visit a parse tree produced by the {@code ReturnStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitWhileStatement(JSParser.WhileStatementContext ctx);
+	T visitReturnStatementPassNode(JSParser.ReturnStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#doWhileStatement}.
+	 * Visit a parse tree produced by the {@code BreakStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitDoWhileStatement(JSParser.DoWhileStatementContext ctx);
+	T visitBreakStatementPassNode(JSParser.BreakStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#returnStatement}.
+	 * Visit a parse tree produced by the {@code ContinueStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitReturnStatement(JSParser.ReturnStatementContext ctx);
+	T visitContinueStatementPassNode(JSParser.ContinueStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#breakStatement}.
+	 * Visit a parse tree produced by the {@code EmptyStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBreakStatement(JSParser.BreakStatementContext ctx);
+	T visitEmptyStatementPassNode(JSParser.EmptyStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#continueStatement}.
+	 * Visit a parse tree produced by the {@code ExpressionStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitContinueStatement(JSParser.ContinueStatementContext ctx);
+	T visitExpressionStatementPassNode(JSParser.ExpressionStatementPassNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#labelledStatement}.
+	 * Visit a parse tree produced by the {@code BlockStatementNode}
+	 * labeled alternative in {@link JSParser#block}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLabelledStatement(JSParser.LabelledStatementContext ctx);
+	T visitBlockStatementNode(JSParser.BlockStatementNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#forEachStatement}.
+	 * Visit a parse tree produced by the {@code SemicolonEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitForEachStatement(JSParser.ForEachStatementContext ctx);
+	T visitSemicolonEndNode(JSParser.SemicolonEndNodeContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link JSParser#iterationTarget}.
+	 * Visit a parse tree produced by the {@code AutomaticEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitIterationTarget(JSParser.IterationTargetContext ctx);
+	T visitAutomaticEndNode(JSParser.AutomaticEndNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code EmptyStatementNode}
+	 * labeled alternative in {@link JSParser#emptyStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitEmptyStatementNode(JSParser.EmptyStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ExpressionStatementNode}
+	 * labeled alternative in {@link JSParser#expressionStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExpressionStatementNode(JSParser.ExpressionStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code IfStatementNode}
+	 * labeled alternative in {@link JSParser#ifStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIfStatementNode(JSParser.IfStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code SwitchStatementNode}
+	 * labeled alternative in {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitchStatementNode(JSParser.SwitchStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code SwitchCaseNode}
+	 * labeled alternative in {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitchCaseNode(JSParser.SwitchCaseNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code DefaultCaseNode}
+	 * labeled alternative in {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDefaultCaseNode(JSParser.DefaultCaseNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code TryStatementNode}
+	 * labeled alternative in {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTryStatementNode(JSParser.TryStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code CatchClauseNode}
+	 * labeled alternative in {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCatchClauseNode(JSParser.CatchClauseNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code FinallyClauseNode}
+	 * labeled alternative in {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFinallyClauseNode(JSParser.FinallyClauseNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForStatementNode}
+	 * labeled alternative in {@link JSParser#forStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForStatementNode(JSParser.ForStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForInitDeclarationNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForInitDeclarationNode(JSParser.ForInitDeclarationNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForInitExpressionNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForInitExpressionNode(JSParser.ForInitExpressionNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code WhileStatementNode}
+	 * labeled alternative in {@link JSParser#whileStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitWhileStatementNode(JSParser.WhileStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code DoWhileStatementNode}
+	 * labeled alternative in {@link JSParser#doWhileStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDoWhileStatementNode(JSParser.DoWhileStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ReturnStatementNode}
+	 * labeled alternative in {@link JSParser#returnStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitReturnStatementNode(JSParser.ReturnStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code BreakStatementNode}
+	 * labeled alternative in {@link JSParser#breakStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBreakStatementNode(JSParser.BreakStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ContinueStatementNode}
+	 * labeled alternative in {@link JSParser#continueStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitContinueStatementNode(JSParser.ContinueStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code LabeledStatementNode}
+	 * labeled alternative in {@link JSParser#labelledStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLabeledStatementNode(JSParser.LabeledStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForEachStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForEachStatementNode(JSParser.ForEachStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForAwaitStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForAwaitStatementNode(JSParser.ForAwaitStatementNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForEachDeclarationNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForEachDeclarationNode(JSParser.ForEachDeclarationNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForEachTargetNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForEachTargetNode(JSParser.ForEachTargetNodeContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code ForEachPatternNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForEachPatternNode(JSParser.ForEachPatternNodeContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link JSParser#parameters}.
 	 * @param ctx the parse tree

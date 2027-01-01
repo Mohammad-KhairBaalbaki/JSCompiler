@@ -1,0 +1,211 @@
+Program
+  body:
+    BlockStatement
+      body:
+        VariableDeclaration [let]
+          declarations:
+            VariableDeclarator
+              id: Identifier [inner]
+              init: Literal [1]
+        EmptyStatement
+        ExpressionStatement
+          expression: Identifier [inner]
+    IfStatement
+      test: Identifier [a]
+      consequent: IfStatement
+        test: Identifier [b]
+        consequent: ExpressionStatement
+          expression: Identifier [x]
+        alternate: ExpressionStatement
+          expression: Identifier [y]
+    IfStatement
+      test: Identifier [a]
+      consequent: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [x]
+      alternate: IfStatement
+        test: Identifier [b]
+        consequent: ExpressionStatement
+          expression: Identifier [y]
+        alternate: ExpressionStatement
+          expression: Identifier [z]
+    WhileStatement
+      test: Identifier [ready]
+      body: EmptyStatement
+    DoWhileStatement
+      body: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [work]
+      test: Identifier [ready]
+    ForStatement
+      body: BreakStatement
+    ForStatement
+      test: Identifier [ok]
+      body: BlockStatement
+        body:
+          ContinueStatement
+    ForStatement
+      update: Identifier [next]
+      body: BreakStatement
+    ForStatement
+      init: Identifier [start]
+      test: Identifier [ok]
+      update: Identifier [next]
+      body: ExpressionStatement
+        expression: Identifier [x]
+    ForStatement
+      init: VariableDeclaration [let]
+        declarations:
+          VariableDeclarator
+            id: Identifier [i]
+            init: Literal [0]
+          VariableDeclarator
+            id: Identifier [n]
+            init: Literal [3]
+      test: Identifier [ok]
+      update: Identifier [next]
+      body: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [i]
+    ForInStatement
+      left: VariableDeclaration [const]
+        declarations:
+          VariableDeclarator
+            id: Identifier [key]
+      right: Identifier [source]
+      body: ExpressionStatement
+        expression: Identifier [key]
+    ForInStatement
+      left: Identifier [key]
+      right: Identifier [source]
+      body: EmptyStatement
+    ForOfStatement [await=false]
+      left: VariableDeclaration [let]
+        declarations:
+          VariableDeclarator
+            id: Identifier [item]
+      right: Identifier [list]
+      body: ExpressionStatement
+        expression: Identifier [item]
+    ForOfStatement [await=false]
+      left: VariableDeclaration [const]
+        declarations:
+          VariableDeclarator
+            id: ObjectPattern
+              properties:
+                Property [computed=false, shorthand=true]
+                  key: Identifier [id]
+                  value: Identifier [id]
+                Property [computed=false, shorthand=true]
+                  key: Identifier [size]
+                  value: AssignmentPattern
+                    left: Identifier [size]
+                    right: Literal [1]
+      right: Identifier [list]
+      body: ExpressionStatement
+        expression: Identifier [id]
+    ForOfStatement [await=false]
+      left: ArrayPattern
+        elements:
+          Identifier [p]
+          null
+          Identifier [q]
+      right: Identifier [pairs]
+      body: ExpressionStatement
+        expression: Identifier [p]
+    ForOfStatement [await=true]
+      left: VariableDeclaration [const]
+        declarations:
+          VariableDeclarator
+            id: Identifier [part]
+      right: Identifier [stream]
+      body: ExpressionStatement
+        expression: Identifier [part]
+    LabeledStatement
+      label: Identifier [outer]
+      body: ForStatement
+        body: BlockStatement
+          body:
+            LabeledStatement
+              label: Identifier [inner]
+              body: WhileStatement
+                test: Identifier [ok]
+                body: BlockStatement
+                  body:
+                    ContinueStatement
+                      label: Identifier [outer]
+            BreakStatement
+              label: Identifier [outer]
+    SwitchStatement
+      discriminant: Identifier [kind]
+      cases:
+        SwitchCase
+          test: Literal [1]
+          consequent:
+            ExpressionStatement
+              expression: Identifier [one]
+            BreakStatement
+        SwitchCase
+          consequent:
+            ExpressionStatement
+              expression: Identifier [other]
+        SwitchCase
+          test: Literal ["b"]
+          consequent:
+        SwitchCase
+          test: Literal [null]
+          consequent:
+            ExpressionStatement
+              expression: Identifier [last]
+    SwitchStatement
+      discriminant: Identifier [kind]
+      cases:
+    TryStatement
+      block: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [risky]
+      handler: CatchClause
+        param: Identifier [error]
+        body: BlockStatement
+          body:
+            ThrowStatement
+              argument: Identifier [error]
+    TryStatement
+      block: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [risky]
+      handler: CatchClause
+        body: BlockStatement
+          body:
+            DebuggerStatement
+      finalizer: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [done]
+    TryStatement
+      block: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [risky]
+      finalizer: BlockStatement
+        body:
+    TryStatement
+      block: BlockStatement
+        body:
+          ExpressionStatement
+            expression: Identifier [risky]
+      handler: CatchClause
+        param: ObjectPattern
+          properties:
+            Property [computed=false, shorthand=true]
+              key: Identifier [message]
+              value: Identifier [message]
+        body: BlockStatement
+          body:
+            ExpressionStatement
+              expression: Identifier [message]

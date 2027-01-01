@@ -524,225 +524,545 @@ public interface JSParserListener extends ParseTreeListener {
 	 */
 	void exitExpression(JSParser.ExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#statement}.
+	 * Enter a parse tree produced by the {@code BlockPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterStatement(JSParser.StatementContext ctx);
+	void enterBlockPassNode(JSParser.BlockPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#statement}.
+	 * Exit a parse tree produced by the {@code BlockPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitStatement(JSParser.StatementContext ctx);
+	void exitBlockPassNode(JSParser.BlockPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#block}.
+	 * Enter a parse tree produced by the {@code VariableStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterBlock(JSParser.BlockContext ctx);
+	void enterVariableStatementNode(JSParser.VariableStatementNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#block}.
+	 * Exit a parse tree produced by the {@code VariableStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitBlock(JSParser.BlockContext ctx);
+	void exitVariableStatementNode(JSParser.VariableStatementNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#statementEnd}.
+	 * Enter a parse tree produced by the {@code ClassDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterStatementEnd(JSParser.StatementEndContext ctx);
+	void enterClassDeclarationPassNode(JSParser.ClassDeclarationPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#statementEnd}.
+	 * Exit a parse tree produced by the {@code ClassDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitStatementEnd(JSParser.StatementEndContext ctx);
+	void exitClassDeclarationPassNode(JSParser.ClassDeclarationPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#emptyStatement}.
+	 * Enter a parse tree produced by the {@code LabeledStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterEmptyStatement(JSParser.EmptyStatementContext ctx);
+	void enterLabeledStatementPassNode(JSParser.LabeledStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#emptyStatement}.
+	 * Exit a parse tree produced by the {@code LabeledStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitEmptyStatement(JSParser.EmptyStatementContext ctx);
+	void exitLabeledStatementPassNode(JSParser.LabeledStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#expressionStatement}.
+	 * Enter a parse tree produced by the {@code ThrowStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpressionStatement(JSParser.ExpressionStatementContext ctx);
+	void enterThrowStatementNode(JSParser.ThrowStatementNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#expressionStatement}.
+	 * Exit a parse tree produced by the {@code ThrowStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpressionStatement(JSParser.ExpressionStatementContext ctx);
+	void exitThrowStatementNode(JSParser.ThrowStatementNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#ifStatement}.
+	 * Enter a parse tree produced by the {@code DebuggerStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterIfStatement(JSParser.IfStatementContext ctx);
+	void enterDebuggerStatementNode(JSParser.DebuggerStatementNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#ifStatement}.
+	 * Exit a parse tree produced by the {@code DebuggerStatementNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitIfStatement(JSParser.IfStatementContext ctx);
+	void exitDebuggerStatementNode(JSParser.DebuggerStatementNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#switchStatement}.
+	 * Enter a parse tree produced by the {@code ForEachStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterSwitchStatement(JSParser.SwitchStatementContext ctx);
+	void enterForEachStatementPassNode(JSParser.ForEachStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#switchStatement}.
+	 * Exit a parse tree produced by the {@code ForEachStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitSwitchStatement(JSParser.SwitchStatementContext ctx);
+	void exitForEachStatementPassNode(JSParser.ForEachStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#caseClause}.
+	 * Enter a parse tree produced by the {@code FunctionDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterCaseClause(JSParser.CaseClauseContext ctx);
+	void enterFunctionDeclarationPassNode(JSParser.FunctionDeclarationPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#caseClause}.
+	 * Exit a parse tree produced by the {@code FunctionDeclarationPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitCaseClause(JSParser.CaseClauseContext ctx);
+	void exitFunctionDeclarationPassNode(JSParser.FunctionDeclarationPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#defaultClause}.
+	 * Enter a parse tree produced by the {@code IfStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterDefaultClause(JSParser.DefaultClauseContext ctx);
+	void enterIfStatementPassNode(JSParser.IfStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#defaultClause}.
+	 * Exit a parse tree produced by the {@code IfStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitDefaultClause(JSParser.DefaultClauseContext ctx);
+	void exitIfStatementPassNode(JSParser.IfStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#tryStatement}.
+	 * Enter a parse tree produced by the {@code SwitchStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterTryStatement(JSParser.TryStatementContext ctx);
+	void enterSwitchStatementPassNode(JSParser.SwitchStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#tryStatement}.
+	 * Exit a parse tree produced by the {@code SwitchStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitTryStatement(JSParser.TryStatementContext ctx);
+	void exitSwitchStatementPassNode(JSParser.SwitchStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#catchClause}.
+	 * Enter a parse tree produced by the {@code TryStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterCatchClause(JSParser.CatchClauseContext ctx);
+	void enterTryStatementPassNode(JSParser.TryStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#catchClause}.
+	 * Exit a parse tree produced by the {@code TryStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitCatchClause(JSParser.CatchClauseContext ctx);
+	void exitTryStatementPassNode(JSParser.TryStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#finallyClause}.
+	 * Enter a parse tree produced by the {@code ForStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterFinallyClause(JSParser.FinallyClauseContext ctx);
+	void enterForStatementPassNode(JSParser.ForStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#finallyClause}.
+	 * Exit a parse tree produced by the {@code ForStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitFinallyClause(JSParser.FinallyClauseContext ctx);
+	void exitForStatementPassNode(JSParser.ForStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#forStatement}.
+	 * Enter a parse tree produced by the {@code WhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForStatement(JSParser.ForStatementContext ctx);
+	void enterWhileStatementPassNode(JSParser.WhileStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#forStatement}.
+	 * Exit a parse tree produced by the {@code WhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForStatement(JSParser.ForStatementContext ctx);
+	void exitWhileStatementPassNode(JSParser.WhileStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#forInit}.
+	 * Enter a parse tree produced by the {@code DoWhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterForInit(JSParser.ForInitContext ctx);
+	void enterDoWhileStatementPassNode(JSParser.DoWhileStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#forInit}.
+	 * Exit a parse tree produced by the {@code DoWhileStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitForInit(JSParser.ForInitContext ctx);
+	void exitDoWhileStatementPassNode(JSParser.DoWhileStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#whileStatement}.
+	 * Enter a parse tree produced by the {@code ReturnStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterWhileStatement(JSParser.WhileStatementContext ctx);
+	void enterReturnStatementPassNode(JSParser.ReturnStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#whileStatement}.
+	 * Exit a parse tree produced by the {@code ReturnStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitWhileStatement(JSParser.WhileStatementContext ctx);
+	void exitReturnStatementPassNode(JSParser.ReturnStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#doWhileStatement}.
+	 * Enter a parse tree produced by the {@code BreakStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterDoWhileStatement(JSParser.DoWhileStatementContext ctx);
+	void enterBreakStatementPassNode(JSParser.BreakStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#doWhileStatement}.
+	 * Exit a parse tree produced by the {@code BreakStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitDoWhileStatement(JSParser.DoWhileStatementContext ctx);
+	void exitBreakStatementPassNode(JSParser.BreakStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#returnStatement}.
+	 * Enter a parse tree produced by the {@code ContinueStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterReturnStatement(JSParser.ReturnStatementContext ctx);
+	void enterContinueStatementPassNode(JSParser.ContinueStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#returnStatement}.
+	 * Exit a parse tree produced by the {@code ContinueStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitReturnStatement(JSParser.ReturnStatementContext ctx);
+	void exitContinueStatementPassNode(JSParser.ContinueStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#breakStatement}.
+	 * Enter a parse tree produced by the {@code EmptyStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterBreakStatement(JSParser.BreakStatementContext ctx);
+	void enterEmptyStatementPassNode(JSParser.EmptyStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#breakStatement}.
+	 * Exit a parse tree produced by the {@code EmptyStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitBreakStatement(JSParser.BreakStatementContext ctx);
+	void exitEmptyStatementPassNode(JSParser.EmptyStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#continueStatement}.
+	 * Enter a parse tree produced by the {@code ExpressionStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterContinueStatement(JSParser.ContinueStatementContext ctx);
+	void enterExpressionStatementPassNode(JSParser.ExpressionStatementPassNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#continueStatement}.
+	 * Exit a parse tree produced by the {@code ExpressionStatementPassNode}
+	 * labeled alternative in {@link JSParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitContinueStatement(JSParser.ContinueStatementContext ctx);
+	void exitExpressionStatementPassNode(JSParser.ExpressionStatementPassNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#labelledStatement}.
+	 * Enter a parse tree produced by the {@code BlockStatementNode}
+	 * labeled alternative in {@link JSParser#block}.
 	 * @param ctx the parse tree
 	 */
-	void enterLabelledStatement(JSParser.LabelledStatementContext ctx);
+	void enterBlockStatementNode(JSParser.BlockStatementNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#labelledStatement}.
+	 * Exit a parse tree produced by the {@code BlockStatementNode}
+	 * labeled alternative in {@link JSParser#block}.
 	 * @param ctx the parse tree
 	 */
-	void exitLabelledStatement(JSParser.LabelledStatementContext ctx);
+	void exitBlockStatementNode(JSParser.BlockStatementNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#forEachStatement}.
+	 * Enter a parse tree produced by the {@code SemicolonEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 */
-	void enterForEachStatement(JSParser.ForEachStatementContext ctx);
+	void enterSemicolonEndNode(JSParser.SemicolonEndNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#forEachStatement}.
+	 * Exit a parse tree produced by the {@code SemicolonEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 */
-	void exitForEachStatement(JSParser.ForEachStatementContext ctx);
+	void exitSemicolonEndNode(JSParser.SemicolonEndNodeContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link JSParser#iterationTarget}.
+	 * Enter a parse tree produced by the {@code AutomaticEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 */
-	void enterIterationTarget(JSParser.IterationTargetContext ctx);
+	void enterAutomaticEndNode(JSParser.AutomaticEndNodeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link JSParser#iterationTarget}.
+	 * Exit a parse tree produced by the {@code AutomaticEndNode}
+	 * labeled alternative in {@link JSParser#statementEnd}.
 	 * @param ctx the parse tree
 	 */
-	void exitIterationTarget(JSParser.IterationTargetContext ctx);
+	void exitAutomaticEndNode(JSParser.AutomaticEndNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code EmptyStatementNode}
+	 * labeled alternative in {@link JSParser#emptyStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterEmptyStatementNode(JSParser.EmptyStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code EmptyStatementNode}
+	 * labeled alternative in {@link JSParser#emptyStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitEmptyStatementNode(JSParser.EmptyStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ExpressionStatementNode}
+	 * labeled alternative in {@link JSParser#expressionStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterExpressionStatementNode(JSParser.ExpressionStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ExpressionStatementNode}
+	 * labeled alternative in {@link JSParser#expressionStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitExpressionStatementNode(JSParser.ExpressionStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code IfStatementNode}
+	 * labeled alternative in {@link JSParser#ifStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterIfStatementNode(JSParser.IfStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code IfStatementNode}
+	 * labeled alternative in {@link JSParser#ifStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitIfStatementNode(JSParser.IfStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SwitchStatementNode}
+	 * labeled alternative in {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchStatementNode(JSParser.SwitchStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SwitchStatementNode}
+	 * labeled alternative in {@link JSParser#switchStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchStatementNode(JSParser.SwitchStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code SwitchCaseNode}
+	 * labeled alternative in {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitchCaseNode(JSParser.SwitchCaseNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code SwitchCaseNode}
+	 * labeled alternative in {@link JSParser#caseClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitchCaseNode(JSParser.SwitchCaseNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DefaultCaseNode}
+	 * labeled alternative in {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterDefaultCaseNode(JSParser.DefaultCaseNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DefaultCaseNode}
+	 * labeled alternative in {@link JSParser#defaultClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitDefaultCaseNode(JSParser.DefaultCaseNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code TryStatementNode}
+	 * labeled alternative in {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterTryStatementNode(JSParser.TryStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code TryStatementNode}
+	 * labeled alternative in {@link JSParser#tryStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitTryStatementNode(JSParser.TryStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code CatchClauseNode}
+	 * labeled alternative in {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterCatchClauseNode(JSParser.CatchClauseNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code CatchClauseNode}
+	 * labeled alternative in {@link JSParser#catchClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitCatchClauseNode(JSParser.CatchClauseNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code FinallyClauseNode}
+	 * labeled alternative in {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void enterFinallyClauseNode(JSParser.FinallyClauseNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code FinallyClauseNode}
+	 * labeled alternative in {@link JSParser#finallyClause}.
+	 * @param ctx the parse tree
+	 */
+	void exitFinallyClauseNode(JSParser.FinallyClauseNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForStatementNode}
+	 * labeled alternative in {@link JSParser#forStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterForStatementNode(JSParser.ForStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForStatementNode}
+	 * labeled alternative in {@link JSParser#forStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitForStatementNode(JSParser.ForStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForInitDeclarationNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void enterForInitDeclarationNode(JSParser.ForInitDeclarationNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForInitDeclarationNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void exitForInitDeclarationNode(JSParser.ForInitDeclarationNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForInitExpressionNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void enterForInitExpressionNode(JSParser.ForInitExpressionNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForInitExpressionNode}
+	 * labeled alternative in {@link JSParser#forInit}.
+	 * @param ctx the parse tree
+	 */
+	void exitForInitExpressionNode(JSParser.ForInitExpressionNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code WhileStatementNode}
+	 * labeled alternative in {@link JSParser#whileStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterWhileStatementNode(JSParser.WhileStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code WhileStatementNode}
+	 * labeled alternative in {@link JSParser#whileStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitWhileStatementNode(JSParser.WhileStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code DoWhileStatementNode}
+	 * labeled alternative in {@link JSParser#doWhileStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterDoWhileStatementNode(JSParser.DoWhileStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code DoWhileStatementNode}
+	 * labeled alternative in {@link JSParser#doWhileStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitDoWhileStatementNode(JSParser.DoWhileStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ReturnStatementNode}
+	 * labeled alternative in {@link JSParser#returnStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterReturnStatementNode(JSParser.ReturnStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ReturnStatementNode}
+	 * labeled alternative in {@link JSParser#returnStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitReturnStatementNode(JSParser.ReturnStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code BreakStatementNode}
+	 * labeled alternative in {@link JSParser#breakStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterBreakStatementNode(JSParser.BreakStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code BreakStatementNode}
+	 * labeled alternative in {@link JSParser#breakStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitBreakStatementNode(JSParser.BreakStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ContinueStatementNode}
+	 * labeled alternative in {@link JSParser#continueStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterContinueStatementNode(JSParser.ContinueStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ContinueStatementNode}
+	 * labeled alternative in {@link JSParser#continueStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitContinueStatementNode(JSParser.ContinueStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LabeledStatementNode}
+	 * labeled alternative in {@link JSParser#labelledStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterLabeledStatementNode(JSParser.LabeledStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LabeledStatementNode}
+	 * labeled alternative in {@link JSParser#labelledStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitLabeledStatementNode(JSParser.LabeledStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForEachStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachStatementNode(JSParser.ForEachStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachStatementNode(JSParser.ForEachStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForAwaitStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterForAwaitStatementNode(JSParser.ForAwaitStatementNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForAwaitStatementNode}
+	 * labeled alternative in {@link JSParser#forEachStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitForAwaitStatementNode(JSParser.ForAwaitStatementNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForEachDeclarationNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachDeclarationNode(JSParser.ForEachDeclarationNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachDeclarationNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachDeclarationNode(JSParser.ForEachDeclarationNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForEachTargetNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachTargetNode(JSParser.ForEachTargetNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachTargetNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachTargetNode(JSParser.ForEachTargetNodeContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code ForEachPatternNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void enterForEachPatternNode(JSParser.ForEachPatternNodeContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code ForEachPatternNode}
+	 * labeled alternative in {@link JSParser#iterationTarget}.
+	 * @param ctx the parse tree
+	 */
+	void exitForEachPatternNode(JSParser.ForEachPatternNodeContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link JSParser#parameters}.
 	 * @param ctx the parse tree

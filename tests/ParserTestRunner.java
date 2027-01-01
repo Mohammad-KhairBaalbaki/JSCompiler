@@ -193,8 +193,8 @@ public class ParserTestRunner {
         r.tree = show(tree, parser);
         r.fullTree = tree.toStringTree(parser);
         if (tree instanceof JSParser.ProgramContext program && program.statement().size() == 1) {
-            var statement = program.statement(0).expressionStatement();
-            if (statement != null) {
+            if (program.statement(0) instanceof JSParser.ExpressionStatementPassNodeContext pass
+                    && pass.expressionStatement() instanceof JSParser.ExpressionStatementNodeContext statement) {
                 r.expressionShape = shape(statement.expression());
             }
         }

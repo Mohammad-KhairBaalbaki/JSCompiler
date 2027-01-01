@@ -1,0 +1,4 @@
+Parser error at 1:31 mismatched input 'default' expecting {'case', '}'}
+Parser error at 1:45 extraneous input '}' expecting {<EOF>, 'var', 'let', 'const', 'true', 'false', 'if', 'for', 'while', 'do', 'break', 'continue', 'return', 'switch', 'function', 'async', 'await', 'yield', 'class', 'super', 'this', 'new', 'delete', 'static', 'try', 'throw', 'import', 'export', 'from', 'as', 'of', 'typeof', 'void', 'debugger', 'null', BIGINT, HEX_NUMBER, OCTAL_NUMBER, BINARY_NUMBER, FLOAT, INTEGER, DOUBLE_STRING, SINGLE_STRING, TEMPLATE_LITERAL, REGEX_LITERAL, '++', '--', '+', '-', '~', '!', '(', '{', '[', ';', IDENTIFIER}
+
+Parsing failed!

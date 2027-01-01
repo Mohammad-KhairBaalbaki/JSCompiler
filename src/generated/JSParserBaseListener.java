@@ -605,265 +605,541 @@ public class JSParserBaseListener implements JSParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterStatement(JSParser.StatementContext ctx) { }
+	@Override public void enterBlockPassNode(JSParser.BlockPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitStatement(JSParser.StatementContext ctx) { }
+	@Override public void exitBlockPassNode(JSParser.BlockPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBlock(JSParser.BlockContext ctx) { }
+	@Override public void enterVariableStatementNode(JSParser.VariableStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBlock(JSParser.BlockContext ctx) { }
+	@Override public void exitVariableStatementNode(JSParser.VariableStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterStatementEnd(JSParser.StatementEndContext ctx) { }
+	@Override public void enterClassDeclarationPassNode(JSParser.ClassDeclarationPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitStatementEnd(JSParser.StatementEndContext ctx) { }
+	@Override public void exitClassDeclarationPassNode(JSParser.ClassDeclarationPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterEmptyStatement(JSParser.EmptyStatementContext ctx) { }
+	@Override public void enterLabeledStatementPassNode(JSParser.LabeledStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitEmptyStatement(JSParser.EmptyStatementContext ctx) { }
+	@Override public void exitLabeledStatementPassNode(JSParser.LabeledStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterExpressionStatement(JSParser.ExpressionStatementContext ctx) { }
+	@Override public void enterThrowStatementNode(JSParser.ThrowStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitExpressionStatement(JSParser.ExpressionStatementContext ctx) { }
+	@Override public void exitThrowStatementNode(JSParser.ThrowStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterIfStatement(JSParser.IfStatementContext ctx) { }
+	@Override public void enterDebuggerStatementNode(JSParser.DebuggerStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitIfStatement(JSParser.IfStatementContext ctx) { }
+	@Override public void exitDebuggerStatementNode(JSParser.DebuggerStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterSwitchStatement(JSParser.SwitchStatementContext ctx) { }
+	@Override public void enterForEachStatementPassNode(JSParser.ForEachStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitSwitchStatement(JSParser.SwitchStatementContext ctx) { }
+	@Override public void exitForEachStatementPassNode(JSParser.ForEachStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterCaseClause(JSParser.CaseClauseContext ctx) { }
+	@Override public void enterFunctionDeclarationPassNode(JSParser.FunctionDeclarationPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitCaseClause(JSParser.CaseClauseContext ctx) { }
+	@Override public void exitFunctionDeclarationPassNode(JSParser.FunctionDeclarationPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterDefaultClause(JSParser.DefaultClauseContext ctx) { }
+	@Override public void enterIfStatementPassNode(JSParser.IfStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitDefaultClause(JSParser.DefaultClauseContext ctx) { }
+	@Override public void exitIfStatementPassNode(JSParser.IfStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterTryStatement(JSParser.TryStatementContext ctx) { }
+	@Override public void enterSwitchStatementPassNode(JSParser.SwitchStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitTryStatement(JSParser.TryStatementContext ctx) { }
+	@Override public void exitSwitchStatementPassNode(JSParser.SwitchStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterCatchClause(JSParser.CatchClauseContext ctx) { }
+	@Override public void enterTryStatementPassNode(JSParser.TryStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitCatchClause(JSParser.CatchClauseContext ctx) { }
+	@Override public void exitTryStatementPassNode(JSParser.TryStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterFinallyClause(JSParser.FinallyClauseContext ctx) { }
+	@Override public void enterForStatementPassNode(JSParser.ForStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitFinallyClause(JSParser.FinallyClauseContext ctx) { }
+	@Override public void exitForStatementPassNode(JSParser.ForStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForStatement(JSParser.ForStatementContext ctx) { }
+	@Override public void enterWhileStatementPassNode(JSParser.WhileStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForStatement(JSParser.ForStatementContext ctx) { }
+	@Override public void exitWhileStatementPassNode(JSParser.WhileStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForInit(JSParser.ForInitContext ctx) { }
+	@Override public void enterDoWhileStatementPassNode(JSParser.DoWhileStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForInit(JSParser.ForInitContext ctx) { }
+	@Override public void exitDoWhileStatementPassNode(JSParser.DoWhileStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterWhileStatement(JSParser.WhileStatementContext ctx) { }
+	@Override public void enterReturnStatementPassNode(JSParser.ReturnStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitWhileStatement(JSParser.WhileStatementContext ctx) { }
+	@Override public void exitReturnStatementPassNode(JSParser.ReturnStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterDoWhileStatement(JSParser.DoWhileStatementContext ctx) { }
+	@Override public void enterBreakStatementPassNode(JSParser.BreakStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitDoWhileStatement(JSParser.DoWhileStatementContext ctx) { }
+	@Override public void exitBreakStatementPassNode(JSParser.BreakStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterReturnStatement(JSParser.ReturnStatementContext ctx) { }
+	@Override public void enterContinueStatementPassNode(JSParser.ContinueStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitReturnStatement(JSParser.ReturnStatementContext ctx) { }
+	@Override public void exitContinueStatementPassNode(JSParser.ContinueStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterBreakStatement(JSParser.BreakStatementContext ctx) { }
+	@Override public void enterEmptyStatementPassNode(JSParser.EmptyStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitBreakStatement(JSParser.BreakStatementContext ctx) { }
+	@Override public void exitEmptyStatementPassNode(JSParser.EmptyStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterContinueStatement(JSParser.ContinueStatementContext ctx) { }
+	@Override public void enterExpressionStatementPassNode(JSParser.ExpressionStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitContinueStatement(JSParser.ContinueStatementContext ctx) { }
+	@Override public void exitExpressionStatementPassNode(JSParser.ExpressionStatementPassNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLabelledStatement(JSParser.LabelledStatementContext ctx) { }
+	@Override public void enterBlockStatementNode(JSParser.BlockStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLabelledStatement(JSParser.LabelledStatementContext ctx) { }
+	@Override public void exitBlockStatementNode(JSParser.BlockStatementNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterForEachStatement(JSParser.ForEachStatementContext ctx) { }
+	@Override public void enterSemicolonEndNode(JSParser.SemicolonEndNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitForEachStatement(JSParser.ForEachStatementContext ctx) { }
+	@Override public void exitSemicolonEndNode(JSParser.SemicolonEndNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterIterationTarget(JSParser.IterationTargetContext ctx) { }
+	@Override public void enterAutomaticEndNode(JSParser.AutomaticEndNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitIterationTarget(JSParser.IterationTargetContext ctx) { }
+	@Override public void exitAutomaticEndNode(JSParser.AutomaticEndNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterEmptyStatementNode(JSParser.EmptyStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitEmptyStatementNode(JSParser.EmptyStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterExpressionStatementNode(JSParser.ExpressionStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitExpressionStatementNode(JSParser.ExpressionStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterIfStatementNode(JSParser.IfStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitIfStatementNode(JSParser.IfStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSwitchStatementNode(JSParser.SwitchStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSwitchStatementNode(JSParser.SwitchStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterSwitchCaseNode(JSParser.SwitchCaseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitSwitchCaseNode(JSParser.SwitchCaseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterDefaultCaseNode(JSParser.DefaultCaseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitDefaultCaseNode(JSParser.DefaultCaseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTryStatementNode(JSParser.TryStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTryStatementNode(JSParser.TryStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterCatchClauseNode(JSParser.CatchClauseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitCatchClauseNode(JSParser.CatchClauseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFinallyClauseNode(JSParser.FinallyClauseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFinallyClauseNode(JSParser.FinallyClauseNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForStatementNode(JSParser.ForStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForStatementNode(JSParser.ForStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForInitDeclarationNode(JSParser.ForInitDeclarationNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForInitDeclarationNode(JSParser.ForInitDeclarationNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForInitExpressionNode(JSParser.ForInitExpressionNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForInitExpressionNode(JSParser.ForInitExpressionNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterWhileStatementNode(JSParser.WhileStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitWhileStatementNode(JSParser.WhileStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterDoWhileStatementNode(JSParser.DoWhileStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitDoWhileStatementNode(JSParser.DoWhileStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterReturnStatementNode(JSParser.ReturnStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitReturnStatementNode(JSParser.ReturnStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterBreakStatementNode(JSParser.BreakStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitBreakStatementNode(JSParser.BreakStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterContinueStatementNode(JSParser.ContinueStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitContinueStatementNode(JSParser.ContinueStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLabeledStatementNode(JSParser.LabeledStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLabeledStatementNode(JSParser.LabeledStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachStatementNode(JSParser.ForEachStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachStatementNode(JSParser.ForEachStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForAwaitStatementNode(JSParser.ForAwaitStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForAwaitStatementNode(JSParser.ForAwaitStatementNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachDeclarationNode(JSParser.ForEachDeclarationNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachDeclarationNode(JSParser.ForEachDeclarationNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachTargetNode(JSParser.ForEachTargetNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachTargetNode(JSParser.ForEachTargetNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterForEachPatternNode(JSParser.ForEachPatternNodeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitForEachPatternNode(JSParser.ForEachPatternNodeContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
